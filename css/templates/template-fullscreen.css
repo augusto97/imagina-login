@@ -32,7 +32,7 @@ body.login.template-fullscreen div#login {
     background: transparent !important; /* Permitir que se vea el fondo del body */
 }
 
-body.login.template-fullscreen div#login h1 {
+body.login.template-fullscreen div#login > h1 {
     grid-area: logo;
     min-height: auto;
     padding: 60px 40px 30px;
@@ -40,7 +40,7 @@ body.login.template-fullscreen div#login h1 {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-body.login.template-fullscreen div#login h1 a {
+body.login.template-fullscreen div#login > h1 a {
     max-width: 140px;
     max-height: 140px;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
@@ -48,7 +48,7 @@ body.login.template-fullscreen div#login h1 a {
 
 body.login.template-fullscreen div#login form#loginform,
 body.login.template-fullscreen div#login form#lostpasswordform,
-body.login.template-fullscreen div#login form#magicloginform, body.login.template-fullscreen div#login form#registerform, body.login.template-fullscreen div#login form#resetpassform {
+body.login.template-fullscreen div#login form#magicloginform, body.login.template-fullscreen div#login form#registerform, body.login.template-fullscreen div#login form#resetpassform, body.login.template-fullscreen div#login form.admin-email-confirm-form {
     grid-area: form;
     padding: 40px 60px;
     max-width: 450px;
@@ -96,7 +96,7 @@ body.login.template-fullscreen div#login form input[type=checkbox] {
 }
 
 /* Magic Login */
-body.login.template-fullscreen.login-action-checkemail div#login h1 {
+body.login.template-fullscreen.login-action-checkemail div#login > h1 {
     padding: 50px 40px 25px;
 }
 
@@ -136,36 +136,60 @@ body.login.template-fullscreen #backtoblog a:hover {
         grid-template-rows: auto 1fr auto auto;
     }
 
-    body.login.template-fullscreen div#login h1 {
+    body.login.template-fullscreen div#login > h1 {
         padding: 40px 30px 20px;
     }
 
-    body.login.template-fullscreen div#login h1 a {
+    body.login.template-fullscreen div#login > h1 a {
         max-width: 110px;
         max-height: 110px;
     }
 
     body.login.template-fullscreen div#login form#loginform,
     body.login.template-fullscreen div#login form#lostpasswordform,
-    body.login.template-fullscreen div#login form#magicloginform, body.login.template-fullscreen div#login form#registerform, body.login.template-fullscreen div#login form#resetpassform {
+    body.login.template-fullscreen div#login form#magicloginform, body.login.template-fullscreen div#login form#registerform, body.login.template-fullscreen div#login form#resetpassform, body.login.template-fullscreen div#login form.admin-email-confirm-form {
         padding: 30px 25px;
         max-width: 100%;
     }
 }
 
 @media (max-width: 480px) {
-    body.login.template-fullscreen div#login h1 {
+    body.login.template-fullscreen div#login > h1 {
         padding: 30px 20px 15px;
     }
 
-    body.login.template-fullscreen div#login h1 a {
+    body.login.template-fullscreen div#login > h1 a {
         max-width: 90px;
         max-height: 90px;
     }
 
     body.login.template-fullscreen div#login form#loginform,
     body.login.template-fullscreen div#login form#lostpasswordform,
-    body.login.template-fullscreen div#login form#magicloginform, body.login.template-fullscreen div#login form#registerform, body.login.template-fullscreen div#login form#resetpassform {
+    body.login.template-fullscreen div#login form#magicloginform, body.login.template-fullscreen div#login form#registerform, body.login.template-fullscreen div#login form#resetpassform, body.login.template-fullscreen div#login form.admin-email-confirm-form {
         padding: 25px 20px;
     }
+}
+
+/* Texto del formulario y párrafos sueltos legibles sobre el fondo (p. ej. la
+   verificación del correo de administración o la confirmación de solicitudes) */
+body.login.template-fullscreen div#login form,
+body.login.template-fullscreen div#login > p:not(#nav):not(#backtoblog):not(.message):not(.privacy-policy-page-link) {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+body.login.template-fullscreen div#login form a:not(.button) {
+    color: #fff;
+}
+body.login.template-fullscreen .admin-email__heading {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+body.login.template-fullscreen div#login form input,
+body.login.template-fullscreen div#login form select,
+body.login.template-fullscreen div#login form .button {
+    text-shadow: none;
+}
+/* Botones secundarios (p. ej. "Actualizar" en la verificación del correo) visibles sobre el fondo */
+body.login.template-fullscreen div#login form .button:not(.button-primary):not(.wp-hide-pw) {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: transparent;
 }

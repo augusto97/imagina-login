@@ -30,7 +30,7 @@ body.login.template-boxed div#login {
     overflow: hidden;
 }
 
-body.login.template-boxed div#login h1 {
+body.login.template-boxed div#login > h1 {
     grid-area: logo;
     min-height: 140px;
     padding: 40px 30px 25px;
@@ -39,7 +39,7 @@ body.login.template-boxed div#login h1 {
 }
 
 /* Overlay sutil en el logo */
-body.login.template-boxed div#login h1::before {
+body.login.template-boxed div#login > h1::before {
     content: '';
     position: absolute;
     top: 0;
@@ -50,7 +50,7 @@ body.login.template-boxed div#login h1::before {
     z-index: 1;
 }
 
-body.login.template-boxed div#login h1 a {
+body.login.template-boxed div#login > h1 a {
     max-width: 100px;
     max-height: 100px;
     position: relative;
@@ -60,7 +60,7 @@ body.login.template-boxed div#login h1 a {
 
 body.login.template-boxed div#login form#loginform,
 body.login.template-boxed div#login form#lostpasswordform,
-body.login.template-boxed div#login form#magicloginform, body.login.template-boxed div#login form#registerform, body.login.template-boxed div#login form#resetpassform {
+body.login.template-boxed div#login form#magicloginform, body.login.template-boxed div#login form#registerform, body.login.template-boxed div#login form#resetpassform, body.login.template-boxed div#login form.admin-email-confirm-form {
     grid-area: form;
     padding: 35px 35px 30px;
     background: white;
@@ -109,12 +109,12 @@ body.login.template-boxed #backtoblog {
 }
 
 /* Magic Login */
-body.login.template-boxed.login-action-checkemail div#login h1 {
+body.login.template-boxed.login-action-checkemail div#login > h1 {
     min-height: 120px;
     padding: 35px 30px 20px;
 }
 
-body.login.template-boxed.login-action-checkemail div#login h1 a {
+body.login.template-boxed.login-action-checkemail div#login > h1 a {
     max-width: 85px;
     max-height: 85px;
 }
@@ -131,19 +131,19 @@ body.login.template-boxed.login-action-checkemail div#login h1 a {
         border-radius: 14px;
     }
 
-    body.login.template-boxed div#login h1 {
+    body.login.template-boxed div#login > h1 {
         min-height: 120px;
         padding: 35px 25px 20px;
     }
 
-    body.login.template-boxed div#login h1 a {
+    body.login.template-boxed div#login > h1 a {
         max-width: 85px;
         max-height: 85px;
     }
 
     body.login.template-boxed div#login form#loginform,
     body.login.template-boxed div#login form#lostpasswordform,
-    body.login.template-boxed div#login form#magicloginform, body.login.template-boxed div#login form#registerform, body.login.template-boxed div#login form#resetpassform {
+    body.login.template-boxed div#login form#magicloginform, body.login.template-boxed div#login form#registerform, body.login.template-boxed div#login form#resetpassform, body.login.template-boxed div#login form.admin-email-confirm-form {
         padding: 30px 25px;
     }
 
@@ -170,19 +170,19 @@ body.login.template-boxed.login-action-checkemail div#login h1 a {
         border-radius: 12px;
     }
 
-    body.login.template-boxed div#login h1 {
+    body.login.template-boxed div#login > h1 {
         min-height: 100px;
         padding: 30px 20px 18px;
     }
 
-    body.login.template-boxed div#login h1 a {
+    body.login.template-boxed div#login > h1 a {
         max-width: 75px;
         max-height: 75px;
     }
 
     body.login.template-boxed div#login form#loginform,
     body.login.template-boxed div#login form#lostpasswordform,
-    body.login.template-boxed div#login form#magicloginform, body.login.template-boxed div#login form#registerform, body.login.template-boxed div#login form#resetpassform {
+    body.login.template-boxed div#login form#magicloginform, body.login.template-boxed div#login form#registerform, body.login.template-boxed div#login form#resetpassform, body.login.template-boxed div#login form.admin-email-confirm-form {
         padding: 25px 20px;
     }
 

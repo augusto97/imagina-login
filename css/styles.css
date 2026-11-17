@@ -156,7 +156,7 @@ body.login div#login {
     z-index: 1;
 }
 
-body.login div#login h1 {
+body.login div#login > h1 {
     grid-area: logo;
     box-sizing: border-box;
     background: var(--logo-background-fallback, #f9f9f9);
@@ -176,7 +176,7 @@ body.login div#login h1 {
 }
 
 /* Overlay solo cuando sea necesario y únicamente para imágenes */
-body.login div#login h1.has-image-background::before {
+body.login div#login > h1.has-image-background::before {
     content: '';
     position: absolute;
     top: 0;
@@ -188,7 +188,7 @@ body.login div#login h1.has-image-background::before {
     pointer-events: none;
 }
 
-body.login div#login h1 a {
+body.login div#login > h1 a {
     height: 80%;
     width: 80%;
     max-width: 200px;
@@ -211,7 +211,7 @@ body.login div#login h1 a {
 
 body.login div#login form#loginform,
 form#lostpasswordform, 
-form#magicloginform, form#registerform, form#resetpassform {
+form#magicloginform, form#registerform, form#resetpassform, form.admin-email-confirm-form {
     grid-area: form;
     box-sizing: border-box;
     padding: 40px 30px;
@@ -315,7 +315,7 @@ body.login div#login form input[type="password"]:focus {
     max-width: 400px;
 }
 
-.login.login-action-checkemail div#login h1 {
+.login.login-action-checkemail div#login > h1 {
     min-height: 200px;
 }
 /* === FIN AJUSTES Magic Login === */
@@ -551,19 +551,19 @@ body.login div#login form input[type=password] {
         max-width: 400px;
     }
 
-    body.login div#login h1 {
+    body.login div#login > h1 {
         min-height: 180px;
         padding: 20px;
     }
 
-    body.login div#login h1 a {
+    body.login div#login > h1 a {
         max-width: 150px;
         max-height: 150px;
     }
 
     body.login div#login form#loginform,
     form#lostpasswordform, 
-    form#magicloginform, form#registerform, form#resetpassform {
+    form#magicloginform, form#registerform, form#resetpassform, form.admin-email-confirm-form {
         padding: 30px 20px;
     }
 
@@ -608,14 +608,14 @@ body.login div#login form input[type=password] {
         border-radius: 8px;
     }
 
-    body.login div#login h1 {
+    body.login div#login > h1 {
         min-height: 150px;
         padding: 15px;
     }
 
     body.login div#login form#loginform,
     form#lostpasswordform, 
-    form#magicloginform, form#registerform, form#resetpassform {
+    form#magicloginform, form#registerform, form#resetpassform, form.admin-email-confirm-form {
         padding: 20px 15px;
     }
 
@@ -688,7 +688,7 @@ body.login .wp-pwd .caps-warning-text {
 }
 
 /* === Accesibilidad: foco visible al navegar con teclado === */
-body.login div#login h1 a:focus-visible,
+body.login div#login > h1 a:focus-visible,
 body.login #nav a:focus-visible,
 body.login #backtoblog a:focus-visible,
 body.login .wp-hide-pw:focus-visible {
@@ -805,4 +805,79 @@ body.login .language-switcher select {
    (p. ej. el selector de idioma o un texto largo en móvil desbordaban la tarjeta) */
 body.login div#login > * {
     min-width: 0;
+}
+
+/* === Verificación del correo de administración (action=confirm_admin_email) ===
+ * WordPress la muestra cada cierto tiempo al entrar como administrador.
+ * Su título es un <h1> dentro del formulario: antes recibía el estilo del área del logo. */
+body.login .admin-email__heading {
+    display: block;
+    min-height: 0;
+    margin: 0 0 14px;
+    padding: 0 0 10px;
+    background: none;
+    border-bottom: 1px solid #e9ecef;
+    color: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+}
+body.login div#login form p.admin-email__details {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+body.login .admin-email__details a,
+body.login .admin-email__actions-secondary a {
+    color: var(--link-color, var(--primary-color, #009bde));
+}
+body.login .admin-email__actions {
+    margin-top: 20px;
+}
+body.login .admin-email__actions-primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+body.login div#login .admin-email__actions .button-primary {
+    flex: 1 1 180px;
+    width: auto;
+    margin: 0;
+}
+body.login .admin-email__actions-secondary {
+    margin-top: 14px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* === Texto suelto dentro de la tarjeta ===
+ * Algunas pantallas (p. ej. la confirmación de solicitudes de privacidad, action=confirmaction)
+ * ponen párrafos directamente en #login, fuera de un formulario: sin esto caían en la
+ * celda libre de la cuadrícula, pegados al borde. */
+body.login div#login > p:not(#nav):not(#backtoblog):not(.message):not(.privacy-policy-page-link) {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 14px 30px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+body.login div#login > p.success {
+    padding-top: 26px;
+    font-weight: 600;
+}
+
+/* === Pantallas sin formulario (contraseña restablecida, solicitud confirmada…) ===
+ * Los diseños de dos columnas dejaban la columna del formulario como un bloque vacío.
+ * [class] solo sube la especificidad para ganar a las reglas de cada diseño. */
+body.login[class] div#login:not(:has(> form)) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "logo" "messages" "links";
+    max-width: 460px;
+    min-height: 0;
+}
+body.login[class] div#login:not(:has(> form)) > h1 {
+    min-height: 160px;
 }

@@ -34,7 +34,7 @@ body.login.template-sidebar div#login {
     background: white;
 }
 
-body.login.template-sidebar div#login h1 {
+body.login.template-sidebar div#login > h1 {
     grid-area: logo;
     min-height: auto;
     padding: 60px 40px 30px;
@@ -42,14 +42,14 @@ body.login.template-sidebar div#login h1 {
     border-bottom: 1px solid #e3e8ee;
 }
 
-body.login.template-sidebar div#login h1 a {
+body.login.template-sidebar div#login > h1 a {
     max-width: 140px;
     max-height: 140px;
 }
 
 body.login.template-sidebar div#login form#loginform,
 body.login.template-sidebar div#login form#lostpasswordform,
-body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform {
+body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform, body.login.template-sidebar div#login form.admin-email-confirm-form {
     grid-area: form;
     padding: 50px 45px;
     background: white;
@@ -75,7 +75,7 @@ body.login.template-sidebar #backtoblog {
 }
 
 /* Magic Login */
-body.login.template-sidebar.login-action-checkemail div#login h1 {
+body.login.template-sidebar.login-action-checkemail div#login > h1 {
     padding: 50px 40px 25px;
 }
 
@@ -94,18 +94,18 @@ body.login.template-sidebar.sidebar-left div#login {
         max-width: 420px;
     }
 
-    body.login.template-sidebar div#login h1 {
+    body.login.template-sidebar div#login > h1 {
         padding: 50px 35px 25px;
     }
 
-    body.login.template-sidebar div#login h1 a {
+    body.login.template-sidebar div#login > h1 a {
         max-width: 120px;
         max-height: 120px;
     }
 
     body.login.template-sidebar div#login form#loginform,
     body.login.template-sidebar div#login form#lostpasswordform,
-    body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform {
+    body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform, body.login.template-sidebar div#login form.admin-email-confirm-form {
         padding: 40px 35px;
     }
 
@@ -130,18 +130,18 @@ body.login.template-sidebar.sidebar-left div#login {
         box-shadow: none;
     }
 
-    body.login.template-sidebar div#login h1 {
+    body.login.template-sidebar div#login > h1 {
         padding: 40px 30px 20px;
     }
 
-    body.login.template-sidebar div#login h1 a {
+    body.login.template-sidebar div#login > h1 a {
         max-width: 110px;
         max-height: 110px;
     }
 
     body.login.template-sidebar div#login form#loginform,
     body.login.template-sidebar div#login form#lostpasswordform,
-    body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform {
+    body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform, body.login.template-sidebar div#login form.admin-email-confirm-form {
         padding: 35px 25px;
     }
 
@@ -156,18 +156,18 @@ body.login.template-sidebar.sidebar-left div#login {
         padding: 0;
     }
 
-    body.login.template-sidebar div#login h1 {
+    body.login.template-sidebar div#login > h1 {
         padding: 35px 25px 18px;
     }
 
-    body.login.template-sidebar div#login h1 a {
+    body.login.template-sidebar div#login > h1 a {
         max-width: 95px;
         max-height: 95px;
     }
 
     body.login.template-sidebar div#login form#loginform,
     body.login.template-sidebar div#login form#lostpasswordform,
-    body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform {
+    body.login.template-sidebar div#login form#magicloginform, body.login.template-sidebar div#login form#registerform, body.login.template-sidebar div#login form#resetpassform, body.login.template-sidebar div#login form.admin-email-confirm-form {
         padding: 30px 20px;
     }
 

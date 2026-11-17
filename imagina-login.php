@@ -3,7 +3,7 @@
  * Plugin Name: Imagina Login
  * Plugin URI:  https://imaginawp.com
  * Description: Personaliza la página de login de WordPress: 9 diseños, fondos con imagen, video o presentación, vista previa en vivo, modo oscuro, tipografías y textos propios.
- * Version:     2.4.0
+ * Version:     2.4.1
  * Author:      IMAGINA WP
  * Author URI:  https://imaginawp.com/
  * License:     GPLv2 or later
@@ -18,7 +18,7 @@ if(!defined('ABSPATH')) {
     die;
 }
 
-define('IL_VERSION', '2.4.0');
+define('IL_VERSION', '2.4.1');
 
 /**
  * Traducciones: el idioma base del plugin es el español; en /languages hay traducción al inglés
@@ -426,7 +426,7 @@ function il_inject_critical_styles() {
 
     // Sin JavaScript las animaciones nunca terminan y el logo y el formulario quedaban invisibles:
     // nadie podía iniciar sesión. Este respaldo los muestra siempre.
-    echo '<noscript><style>body.login div#login h1, body.login div#login form { opacity: 1 !important; transform: none !important; }</style></noscript>';
+    echo '<noscript><style>body.login div#login > h1, body.login div#login form { opacity: 1 !important; transform: none !important; }</style></noscript>';
 }
 add_action('login_head', 'il_inject_critical_styles', 1);
 
@@ -640,7 +640,7 @@ function il_enqueue_login_assets() {
 
         /* Forzar tamaño del logo solo si el usuario lo configuró */
         /* Tamaño del logo */
-        body.login div#login h1 a {
+        body.login div#login > h1 a {
             width: " . intval($logo_max_size) . "px !important;
             height: " . intval($logo_height) . "px !important;
             max-width: 100% !important;
@@ -648,7 +648,7 @@ function il_enqueue_login_assets() {
 
         /* Padding del área del logo solo si se configuró */
         " . (intval($logo_area_height) > 0 ? "
-        body.login div#login h1 {
+        body.login div#login > h1 {
             padding-top: " . intval($logo_area_height) . "px !important;
             padding-bottom: " . intval($logo_area_height) . "px !important;
             min-height: auto !important;
@@ -656,7 +656,7 @@ function il_enqueue_login_assets() {
 
         /* Borde del área del logo solo si se configuró */
         " . (!empty($logo_area_border_color) ? "
-        body.login div#login h1 {
+        body.login div#login > h1 {
             border-bottom: 1px solid " . esc_attr($logo_area_border_color) . " !important;
         }" : "") . "
     ";
@@ -698,14 +698,14 @@ function il_enqueue_login_assets() {
                     }
 
                     /* Transición del logo - aparece primero con movimiento sutil */
-                    body.login div#login h1 {
+                    body.login div#login > h1 {
                         opacity: 0;
                         transform: translateY(20px) scale(0.95);
                         transition: opacity var(--logo-duration) cubic-bezier(0.4, 0, 0.2, 1) var(--logo-delay),
                                     transform var(--logo-duration) cubic-bezier(0.34, 1.56, 0.64, 1) var(--logo-delay);
                     }
 
-                    body.login.logo-loaded div#login h1 {
+                    body.login.logo-loaded div#login > h1 {
                         opacity: 1;
                         transform: translateY(0) scale(1);
                     }
@@ -756,14 +756,14 @@ function il_enqueue_login_assets() {
                     }
 
                     /* Transición del logo deslizando desde arriba - más natural */
-                    body.login div#login h1 {
+                    body.login div#login > h1 {
                         opacity: 0;
                         transform: translateY(-60px);
                         transition: opacity var(--logo-duration) cubic-bezier(0.4, 0, 0.2, 1) var(--logo-delay),
                                     transform var(--logo-duration) cubic-bezier(0.34, 1.56, 0.64, 1) var(--logo-delay);
                     }
 
-                    body.login.logo-loaded div#login h1 {
+                    body.login.logo-loaded div#login > h1 {
                         opacity: 1;
                         transform: translateY(0);
                     }
@@ -814,14 +814,14 @@ function il_enqueue_login_assets() {
                     }
 
                     /* Transición del logo con zoom - más sutil y suave */
-                    body.login div#login h1 {
+                    body.login div#login > h1 {
                         opacity: 0;
                         transform: scale(0.85);
                         transition: opacity var(--logo-duration) cubic-bezier(0.4, 0, 0.2, 1) var(--logo-delay),
                                     transform var(--logo-duration) cubic-bezier(0.34, 1.56, 0.64, 1) var(--logo-delay);
                     }
 
-                    body.login.logo-loaded div#login h1 {
+                    body.login.logo-loaded div#login > h1 {
                         opacity: 1;
                         transform: scale(1);
                     }
@@ -849,7 +849,7 @@ function il_enqueue_login_assets() {
     // (Antes también se añadía con ::before y el nombre salía duplicado.)
     if (empty($logo_url)) {
         $custom_css .= "
-            body.login div#login h1 a {
+            body.login div#login > h1 a {
                 background-image: none !important;
                 text-indent: 0;
                 height: auto !important;
@@ -942,7 +942,7 @@ function il_dark_mode_css($opts) {
         {C} div#login { background-color: {$card} !important; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
         {C} div#login form { background: {$card} !important; }
         {C} div#login form [id*='overlay'], {C} div#login form [class*='overlay'] { background-color: inherit !important; color: {$text}; }
-        " . ($default_logo_bg ? "{C} div#login h1 { background: {$soft} !important; }" : '') . "
+        " . ($default_logo_bg ? "{C} div#login > h1 { background: {$soft} !important; }" : '') . "
         {P}.template-glass div#login { background: rgba(20, 22, 28, 0.55) !important; border-color: rgba(255,255,255,.12) !important; }
         {C} div#login form p, {C} div#login form .description, {C} #reg_passmail, {C} .indicator-hint { color: {$muted}; }
         {C} div#login .forgetmenot label { color: {$muted} !important; }
@@ -951,6 +951,9 @@ function il_dark_mode_css($opts) {
         {P} div#login form .input:focus, {P} div#login form input[type=text]:focus, {P} div#login form input[type=email]:focus, {P} div#login form input[type=password]:focus {
             border-color: var(--primary-color, #009bde) !important; }
         {P} div#login form input[type=checkbox] { background: {$soft}; border-color: {$line}; }
+        {P} .admin-email__heading { border-color: {$line}; }
+        {C} .admin-email__heading { color: {$text}; }
+        {C} div#login > p:not(#nav):not(#backtoblog):not(.message):not(.privacy-policy-page-link) { color: {$text}; }
         {P} .wp-hide-pw span { filter: invert(1); }
         {P} #nav, {P} #backtoblog, {P} .privacy-policy-page-link, {P} div#login .language-switcher { background: {$soft} !important; border-color: {$line} !important; }
         {P} #nav a, {P} #backtoblog a, {P} .privacy-policy-page-link a { color: {$muted} !important; }
@@ -965,7 +968,7 @@ function il_dark_mode_css($opts) {
 
     // Logo alternativo para fondo oscuro (opcional)
     $dark_logo = $opts['il_custom_logo_dark'] ? wp_get_attachment_image_url((int) $opts['il_custom_logo_dark'], 'full') : '';
-    $rules = str_replace('{LOGO}', $dark_logo ? "{P} div#login h1 a { background-image: url('" . esc_url($dark_logo) . "') !important; }" : '', $rules);
+    $rules = str_replace('{LOGO}', $dark_logo ? "{P} div#login > h1 a { background-image: url('" . esc_url($dark_logo) . "') !important; }" : '', $rules);
 
     $build = function ($prefix) use ($rules) {
         $card_prefix = $prefix . ':not(.template-fullscreen):not(.template-glass)';
@@ -1278,7 +1281,7 @@ function il_inject_dynamic_elements() {
         echo '<script>
             (function() {
                 function addLogoOverlay() {
-                    const logoContainer = document.querySelector("body.login div#login h1");
+                    const logoContainer = document.querySelector("body.login div#login > h1");
                     if (logoContainer) {
                         logoContainer.classList.add("has-image-background");
                     }

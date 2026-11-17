@@ -3,7 +3,7 @@ Contributors: augusto97
 Tags: login, custom login, login page, login customizer, dark mode
 Requires at least: 6.1
 Tested up to: 7.1
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -75,6 +75,13 @@ Sí, el plugin funciona correctamente en instalaciones de WordPress Multisite.
 5.  Ejemplo del selector de contraseña visible/oculto.
 
 == Changelog ==
+
+= 2.4.1 =
+* 🐛 **FIX:** Verificación del correo de administración: el título salía como un bloque gris enorme (recibía el estilo del área del logo) y el formulario sin márgenes ni estilos.
+* 🐛 **FIX:** Pantallas sin formulario (contraseña restablecida, solicitud de privacidad confirmada): ya no dejan una columna vacía; se muestran en una sola columna.
+* 🐛 **FIX:** Confirmación de solicitudes de privacidad: el texto quedaba descolocado y pegado al borde.
+* 🐛 **FIX:** En Pantalla Completa y Glassmorphism, el texto de esas pantallas y el botón "Actualizar" eran ilegibles; también en modo oscuro.
+* ✅ Revisadas además: error de "contraseña olvidada", error de registro, registro completado, enlace de restablecimiento inválido y cierre de sesión.
 
 = 2.4.0 =
 * 👁️ **NUEVO:** Vista previa en vivo del login real dentro del panel (escritorio, tableta y móvil), con los cambios sin guardar y sin cerrar la sesión. "Ver Login" ahora abre el login real.
