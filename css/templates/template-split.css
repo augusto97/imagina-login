@@ -17,7 +17,7 @@ body.login.template-split div#login {
     min-height: 500px;
 }
 
-body.login.template-split div#login h1 {
+body.login.template-split div#login > h1 {
     grid-area: logo;
     min-height: 500px;
     padding: 50px;
@@ -26,14 +26,16 @@ body.login.template-split div#login h1 {
     justify-content: center;
 }
 
-body.login.template-split div#login h1 a {
-    max-width: var(--logo-max-size, 280px);
-    max-height: var(--logo-max-size, 280px);
+body.login.template-split div#login > h1 a {
+    max-width: 280px;
+    max-height: 280px;
+    width: 70%;
+    height: 70%;
 }
 
 body.login.template-split div#login form#loginform,
 body.login.template-split div#login form#lostpasswordform,
-body.login.template-split div#login form#magicloginform {
+body.login.template-split div#login form#magicloginform, body.login.template-split div#login form#registerform, body.login.template-split div#login form#resetpassform, body.login.template-split div#login form.admin-email-confirm-form {
     grid-area: form;
     padding: 50px 40px;
     display: flex;
@@ -43,8 +45,8 @@ body.login.template-split div#login form#magicloginform {
 }
 
 /* Mensajes se muestran junto al formulario */
-body.login.template-split .login p.message,
-body.login.template-split .login #login_error,
+body.login.template-split p.message,
+body.login.template-split #login_error,
 body.login.template-split #login-message,
 body.login.template-split .notice.notice-info.message {
     grid-area: messages;
@@ -65,12 +67,12 @@ body.login.template-split.login-action-checkemail div#login {
     min-height: auto;
 }
 
-body.login.template-split.login-action-checkemail div#login h1 {
+body.login.template-split.login-action-checkemail div#login > h1 {
     min-height: 200px;
     padding: 40px;
 }
 
-body.login.template-split.login-action-checkemail div#login h1 a {
+body.login.template-split.login-action-checkemail div#login > h1 a {
     max-width: 140px;
     max-height: 140px;
 }
@@ -81,24 +83,24 @@ body.login.template-split.login-action-checkemail div#login h1 a {
         grid-template-columns: 1fr 1fr;
     }
 
-    body.login.template-split div#login h1 {
+    body.login.template-split div#login > h1 {
         min-height: 450px;
         padding: 40px;
     }
 
-    body.login.template-split div#login h1 a {
+    body.login.template-split div#login > h1 a {
         max-width: 200px;
         max-height: 200px;
     }
 
     body.login.template-split div#login form#loginform,
     body.login.template-split div#login form#lostpasswordform,
-    body.login.template-split div#login form#magicloginform {
+    body.login.template-split div#login form#magicloginform, body.login.template-split div#login form#registerform, body.login.template-split div#login form#resetpassform, body.login.template-split div#login form.admin-email-confirm-form {
         padding: 40px 30px;
     }
 
-    body.login.template-split .login p.message,
-    body.login.template-split .login #login_error,
+    body.login.template-split p.message,
+    body.login.template-split #login_error,
     body.login.template-split #login-message,
     body.login.template-split .notice.notice-info.message {
         padding: 16px 30px;
@@ -118,24 +120,24 @@ body.login.template-split.login-action-checkemail div#login h1 a {
         min-height: auto;
     }
 
-    body.login.template-split div#login h1 {
+    body.login.template-split div#login > h1 {
         min-height: 200px;
         padding: 30px 20px;
     }
 
-    body.login.template-split div#login h1 a {
+    body.login.template-split div#login > h1 a {
         max-width: 160px;
         max-height: 160px;
     }
 
     body.login.template-split div#login form#loginform,
     body.login.template-split div#login form#lostpasswordform,
-    body.login.template-split div#login form#magicloginform {
+    body.login.template-split div#login form#magicloginform, body.login.template-split div#login form#registerform, body.login.template-split div#login form#resetpassform, body.login.template-split div#login form.admin-email-confirm-form {
         padding: 35px 25px;
     }
 
-    body.login.template-split .login p.message,
-    body.login.template-split .login #login_error,
+    body.login.template-split p.message,
+    body.login.template-split #login_error,
     body.login.template-split #login-message,
     body.login.template-split .notice.notice-info.message {
         padding: 16px 25px;
@@ -147,24 +149,24 @@ body.login.template-split.login-action-checkemail div#login h1 a {
         max-width: 100%;
     }
 
-    body.login.template-split div#login h1 {
+    body.login.template-split div#login > h1 {
         min-height: 150px;
         padding: 25px 15px;
     }
 
-    body.login.template-split div#login h1 a {
+    body.login.template-split div#login > h1 a {
         max-width: 130px;
         max-height: 130px;
     }
 
     body.login.template-split div#login form#loginform,
     body.login.template-split div#login form#lostpasswordform,
-    body.login.template-split div#login form#magicloginform {
+    body.login.template-split div#login form#magicloginform, body.login.template-split div#login form#registerform, body.login.template-split div#login form#resetpassform, body.login.template-split div#login form.admin-email-confirm-form {
         padding: 25px 20px;
     }
 
-    body.login.template-split .login p.message,
-    body.login.template-split .login #login_error,
+    body.login.template-split p.message,
+    body.login.template-split #login_error,
     body.login.template-split #login-message,
     body.login.template-split .notice.notice-info.message {
         padding: 14px 20px;

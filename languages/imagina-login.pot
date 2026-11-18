@@ -1,0 +1,1030 @@
+# Copyright (C) 2026 IMAGINA WP
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Imagina Login 2.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/imagina-login\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-18T04:27:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: imagina-login\n"
+
+#. Plugin Name of the plugin
+#: imagina-login.php
+msgid "Imagina Login"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: imagina-login.php
+msgid "https://imaginawp.com"
+msgstr ""
+
+#. Description of the plugin
+#: imagina-login.php
+msgid "Personaliza la página de login de WordPress: 9 diseños, fondos con imagen, video o presentación, vista previa en vivo, modo oscuro, tipografías y textos propios."
+msgstr ""
+
+#. Author of the plugin
+#: imagina-login.php
+msgid "IMAGINA WP"
+msgstr ""
+
+#. Author URI of the plugin
+#: imagina-login.php
+msgid "https://imaginawp.com/"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: imagina-login.php:1020
+#, php-format
+msgid "Google Fonts respondió %d"
+msgstr ""
+
+#. translators: %s: font file name
+#: imagina-login.php:1038
+#, php-format
+msgid "No se pudo descargar %s"
+msgstr ""
+
+#: imagina-login.php:1046
+msgid "Google Fonts no devolvió archivos para esta fuente"
+msgstr ""
+
+#: imagina-login.php:1232
+#: imagina-login.php:1989
+msgid "Usuario o contraseña incorrectos."
+msgstr ""
+
+#: imagina-login.php:1241
+msgid "Error:"
+msgstr ""
+
+#: imagina-login.php:1448
+msgid "Archivo de video"
+msgstr ""
+
+#: imagina-login.php:1482
+msgid "Corporativo"
+msgstr ""
+
+#: imagina-login.php:1483
+msgid "Dos columnas, azul sobrio, tipografía Inter."
+msgstr ""
+
+#: imagina-login.php:1489
+msgid "Medianoche"
+msgstr ""
+
+#: imagina-login.php:1490
+msgid "Caja compacta en modo oscuro con acentos violeta."
+msgstr ""
+
+#: imagina-login.php:1496
+msgid "Minimalista"
+msgstr ""
+
+#: imagina-login.php:1497
+msgid "Fondo gris claro, todo en negro, sin distracciones."
+msgstr ""
+
+#: imagina-login.php:1503
+msgid "Startup"
+msgstr ""
+
+#: imagina-login.php:1504
+msgid "Efecto cristal sobre degradado vibrante, tipografía Poppins."
+msgstr ""
+
+#: imagina-login.php:1510
+msgid "Naturaleza"
+msgstr ""
+
+#: imagina-login.php:1511
+msgid "Panel lateral 50/50 en verdes, tipografía Nunito."
+msgstr ""
+
+#: imagina-login.php:1517
+msgid "Atardecer"
+msgstr ""
+
+#: imagina-login.php:1518
+msgid "Pantalla dividida en naranjas y rosas, tipografía Montserrat."
+msgstr ""
+
+#: imagina-login.php:1531
+#: imagina-login.php:1572
+#: imagina-login.php:1621
+msgid "No tienes permisos para hacer esto."
+msgstr ""
+
+#: imagina-login.php:1642
+msgid "Ajustes restaurados a sus valores por defecto."
+msgstr ""
+
+#: imagina-login.php:1646
+msgid "Ajustes importados correctamente."
+msgstr ""
+
+#: imagina-login.php:1647
+msgid "No se pudo leer el archivo. Sube un .json exportado desde Imagina Login (máximo 500 KB)."
+msgstr ""
+
+#: imagina-login.php:1648
+msgid "El archivo no es una exportación válida de Imagina Login."
+msgstr ""
+
+#: imagina-login.php:1657
+msgid "No se pudo descargar la fuente elegida; el login usará la tipografía del sistema hasta que se descargue."
+msgstr ""
+
+#: imagina-login.php:1678
+msgid "Diseño del Login"
+msgstr ""
+
+#: imagina-login.php:1679
+msgid "Configuración del Fondo de la Página"
+msgstr ""
+
+#: imagina-login.php:1680
+msgid "Configuración del Fondo del Logo"
+msgstr ""
+
+#: imagina-login.php:1681
+msgid "Colores del Formulario"
+msgstr ""
+
+#: imagina-login.php:1682
+msgid "Transiciones y Animaciones"
+msgstr ""
+
+#: imagina-login.php:1691
+msgid "Diseño"
+msgstr ""
+
+#: imagina-login.php:1691
+msgid "Elige la plantilla del login o empieza con un diseño completo."
+msgstr ""
+
+#: imagina-login.php:1692
+msgid "Fondo"
+msgstr ""
+
+#: imagina-login.php:1692
+msgid "Lo que se ve detrás del formulario: color, degradado, imagen, video o presentación."
+msgstr ""
+
+#: imagina-login.php:1693
+#: imagina-login.php:1873
+#: imagina-login.php:2342
+#: imagina-login.php:2400
+msgid "Logo"
+msgstr ""
+
+#: imagina-login.php:1693
+msgid "Tu logo, su tamaño y el área donde aparece."
+msgstr ""
+
+#: imagina-login.php:1694
+msgid "Colores y fuente"
+msgstr ""
+
+#: imagina-login.php:1694
+msgid "Colores del formulario, tipografía y modo oscuro."
+msgstr ""
+
+#: imagina-login.php:1695
+#: imagina-login.php:2342
+#: imagina-login.php:2401
+msgid "Formulario"
+msgstr ""
+
+#: imagina-login.php:1695
+msgid "Textos del formulario y qué enlaces se muestran."
+msgstr ""
+
+#: imagina-login.php:1696
+msgid "Animaciones"
+msgstr ""
+
+#: imagina-login.php:1696
+msgid "Cómo aparecen el logo y el formulario al cargar la página."
+msgstr ""
+
+#: imagina-login.php:1697
+msgid "Avanzado"
+msgstr ""
+
+#: imagina-login.php:1697
+msgid "Seguridad, comportamiento y CSS propio."
+msgstr ""
+
+#: imagina-login.php:1698
+msgid "Importar y exportar"
+msgstr ""
+
+#: imagina-login.php:1698
+msgid "Copia tus ajustes a otro sitio, guarda una copia o vuelve a empezar."
+msgstr ""
+
+#: imagina-login.php:1708
+msgid "Clásico Dos Columnas"
+msgstr ""
+
+#: imagina-login.php:1708
+msgid "Logo a la izquierda, formulario a la derecha. Ideal para empresas corporativas."
+msgstr ""
+
+#: imagina-login.php:1710
+msgid "Centrado Compacto"
+msgstr ""
+
+#: imagina-login.php:1710
+msgid "Caja pequeña flotante sobre fondo. Ideal para sitios minimalistas."
+msgstr ""
+
+#: imagina-login.php:1712
+msgid "Glassmorphism"
+msgstr ""
+
+#: imagina-login.php:1712
+msgid "Efecto cristal moderno sobre fondo. Para startups tech y apps premium."
+msgstr ""
+
+#: imagina-login.php:1714
+msgid "Pantalla Completa"
+msgstr ""
+
+#: imagina-login.php:1714
+msgid "Login cubre toda la pantalla. Ideal para aplicaciones web y SaaS."
+msgstr ""
+
+#: imagina-login.php:1716
+msgid "Pantalla Dividida"
+msgstr ""
+
+#: imagina-login.php:1716
+msgid "Split 60/40 con efecto visual impactante. Para agencias creativas."
+msgstr ""
+
+#: imagina-login.php:1718
+msgid "Sidebar Izquierda"
+msgstr ""
+
+#: imagina-login.php:1718
+msgid "Panel lateral izquierdo full height. Variante invertida del sidebar."
+msgstr ""
+
+#: imagina-login.php:1720
+msgid "Sidebar Derecha"
+msgstr ""
+
+#: imagina-login.php:1720
+msgid "Panel lateral derecho full height. Perfecto para intranets y sistemas de gestión."
+msgstr ""
+
+#: imagina-login.php:1722
+msgid "Sidebar 50/50 Izquierda"
+msgstr ""
+
+#: imagina-login.php:1722
+msgid "Diseño equilibrado 50/50 con sidebar izquierdo. Balance con énfasis izquierdo."
+msgstr ""
+
+#: imagina-login.php:1724
+msgid "Sidebar 50/50 Derecha"
+msgstr ""
+
+#: imagina-login.php:1724
+msgid "Diseño equilibrado 50/50 con sidebar derecho. Perfecto para balance visual."
+msgstr ""
+
+#: imagina-login.php:1792
+msgid "Personaliza tu página de login de WordPress"
+msgstr ""
+
+#: imagina-login.php:1795
+msgid "Cambios sin guardar"
+msgstr ""
+
+#: imagina-login.php:1798
+#: imagina-login.php:2036
+#: imagina-login.php:2038
+msgid "Vista previa en vivo"
+msgstr ""
+
+#: imagina-login.php:1800
+msgid "Abre el login con los ajustes guardados en una pestaña nueva"
+msgstr ""
+
+#: imagina-login.php:1802
+msgid "Ver Login"
+msgstr ""
+
+#: imagina-login.php:1806
+msgid "Guardar cambios"
+msgstr ""
+
+#: imagina-login.php:1812
+msgid "Secciones de ajustes"
+msgstr ""
+
+#: imagina-login.php:1826
+msgid "Plantilla"
+msgstr ""
+
+#: imagina-login.php:1826
+msgid "La estructura del login. Todas se adaptan a móviles."
+msgstr ""
+
+#: imagina-login.php:1839
+msgid "Diseños rápidos"
+msgstr ""
+
+#: imagina-login.php:1839
+msgid "Aplica plantilla, fondo, colores y tipografía de una vez; luego ajústalo a tu gusto. No cambia tu logo ni tus textos."
+msgstr ""
+
+#: imagina-login.php:1853
+#: imagina-login.php:1855
+msgid "Tipo de fondo"
+msgstr ""
+
+#: imagina-login.php:1856
+#: imagina-login.php:1902
+msgid "Color"
+msgstr ""
+
+#: imagina-login.php:1857
+#: imagina-login.php:1903
+msgid "Degradado"
+msgstr ""
+
+#: imagina-login.php:1858
+#: imagina-login.php:1904
+msgid "Imagen"
+msgstr ""
+
+#: imagina-login.php:1859
+msgid "Video"
+msgstr ""
+
+#: imagina-login.php:1860
+msgid "Presentación"
+msgstr ""
+
+#: imagina-login.php:1870
+msgid "Imagen del logo"
+msgstr ""
+
+#: imagina-login.php:1873
+msgid "Usa el logo del tema"
+msgstr ""
+
+#: imagina-login.php:1873
+msgid "Si no subes uno, se usa el logo del tema o el icono del sitio."
+msgstr ""
+
+#: imagina-login.php:1874
+msgid "Logo para modo oscuro (opcional)"
+msgstr ""
+
+#: imagina-login.php:1874
+msgid "Usa el mismo logo"
+msgstr ""
+
+#: imagina-login.php:1874
+msgid "Versión clara del logo para fondos oscuros. Solo se usa con el modo oscuro activo."
+msgstr ""
+
+#: imagina-login.php:1875
+msgid "Enlace del logo"
+msgstr ""
+
+#: imagina-login.php:1875
+msgid "A dónde lleva el clic en el logo. Vacío = página de inicio."
+msgstr ""
+
+#: imagina-login.php:1880
+msgid "Tamaño y espacio"
+msgstr ""
+
+#: imagina-login.php:1883
+msgid "Ancho del logo"
+msgstr ""
+
+#: imagina-login.php:1884
+msgid "Alto del logo"
+msgstr ""
+
+#: imagina-login.php:1885
+msgid "Espacio vertical del logo"
+msgstr ""
+
+#: imagina-login.php:1885
+msgid "Espacio arriba y abajo del logo. Auto = el de la plantilla."
+msgstr ""
+
+#: imagina-login.php:1885
+msgid "Auto"
+msgstr ""
+
+#: imagina-login.php:1889
+msgid "Línea separadora"
+msgstr ""
+
+#: imagina-login.php:1892
+msgid "Color de la línea"
+msgstr ""
+
+#: imagina-login.php:1894
+msgid "Línea entre el logo y el formulario."
+msgstr ""
+
+#: imagina-login.php:1899
+#: imagina-login.php:1901
+msgid "Fondo del área del logo"
+msgstr ""
+
+#: imagina-login.php:1899
+msgid "Las plantillas Pantalla Completa y Glassmorphism no usan este fondo: allí el logo va sobre el fondo de la página."
+msgstr ""
+
+#: imagina-login.php:1914
+msgid "Colores del formulario"
+msgstr ""
+
+#: imagina-login.php:1916
+msgid "Usar colores personalizados"
+msgstr ""
+
+#: imagina-login.php:1916
+msgid "Si está apagado, el login usa los colores de la plantilla elegida."
+msgstr ""
+
+#: imagina-login.php:1923
+msgid "Tipografía y modo oscuro"
+msgstr ""
+
+#: imagina-login.php:1930
+msgid "Fuente"
+msgstr ""
+
+#: imagina-login.php:1930
+msgid "Se descarga una vez y se sirve desde tu sitio: los visitantes no se conectan a Google (cumple RGPD)."
+msgstr ""
+
+#: imagina-login.php:1931
+msgid "Modo oscuro"
+msgstr ""
+
+#: imagina-login.php:1932
+msgid "Desactivado"
+msgstr ""
+
+#: imagina-login.php:1933
+msgid "Automático (según el sistema del visitante)"
+msgstr ""
+
+#: imagina-login.php:1934
+msgid "Siempre oscuro"
+msgstr ""
+
+#: imagina-login.php:1935
+msgid "Oscurece el formulario y el pie; el fondo de la página no cambia. Si tu logo es oscuro, sube una versión clara en la pestaña Logo."
+msgstr ""
+
+#: imagina-login.php:1942
+msgid "Textos"
+msgstr ""
+
+#: imagina-login.php:1942
+msgid "Déjalos vacíos para usar los textos de WordPress."
+msgstr ""
+
+#: imagina-login.php:1945
+msgid "Etiqueta del usuario"
+msgstr ""
+
+#: imagina-login.php:1946
+msgid "Texto de ejemplo en el campo usuario"
+msgstr ""
+
+#: imagina-login.php:1946
+msgid "ej: nombre@empresa.com"
+msgstr ""
+
+#: imagina-login.php:1947
+msgid "Etiqueta de la contraseña"
+msgstr ""
+
+#: imagina-login.php:1948
+msgid "Texto de ejemplo en el campo contraseña"
+msgstr ""
+
+#: imagina-login.php:1949
+msgid "Texto de \"Recuérdame\""
+msgstr ""
+
+#: imagina-login.php:1950
+msgid "Texto del botón"
+msgstr ""
+
+#: imagina-login.php:1955
+msgid "Mensaje de bienvenida"
+msgstr ""
+
+#: imagina-login.php:1956
+msgid "Mensaje"
+msgstr ""
+
+#: imagina-login.php:1956
+msgid "ej: ¡Hola de nuevo! Ingresa con tu cuenta."
+msgstr ""
+
+#: imagina-login.php:1956
+msgid "Aparece arriba del formulario. Admite HTML básico (negrita, enlaces)."
+msgstr ""
+
+#: imagina-login.php:1959
+msgid "Enlaces y elementos visibles"
+msgstr ""
+
+#: imagina-login.php:1962
+msgid "Ocultar \"Recuérdame\""
+msgstr ""
+
+#: imagina-login.php:1963
+msgid "Ocultar \"¿Olvidaste tu contraseña?\""
+msgstr ""
+
+#: imagina-login.php:1964
+msgid "Ocultar \"Ir al sitio\""
+msgstr ""
+
+#: imagina-login.php:1965
+msgid "Ocultar enlace de privacidad"
+msgstr ""
+
+#: imagina-login.php:1966
+msgid "Mostrar selector de idioma"
+msgstr ""
+
+#: imagina-login.php:1966
+msgid "Solo aparece si el sitio tiene más de un idioma instalado."
+msgstr ""
+
+#: imagina-login.php:1973
+msgid "Animación de entrada"
+msgstr ""
+
+#: imagina-login.php:1975
+msgid "Activar transiciones suaves"
+msgstr ""
+
+#: imagina-login.php:1975
+msgid "El fondo aparece primero, luego el logo y después el formulario."
+msgstr ""
+
+#: imagina-login.php:1984
+msgid "Seguridad"
+msgstr ""
+
+#: imagina-login.php:1986
+msgid "Mensaje de error genérico"
+msgstr ""
+
+#: imagina-login.php:1986
+msgid "Muestra el mismo error si el usuario no existe o la contraseña es incorrecta, para que nadie pueda adivinar qué usuarios existen. No afecta los mensajes de 2FA."
+msgstr ""
+
+#: imagina-login.php:1989
+msgid "Texto del error genérico"
+msgstr ""
+
+#: imagina-login.php:1993
+msgid "Comportamiento"
+msgstr ""
+
+#: imagina-login.php:1996
+msgid "Sin sacudida al fallar"
+msgstr ""
+
+#: imagina-login.php:1996
+msgid "Desactiva la animación de \"temblor\" cuando la contraseña es incorrecta."
+msgstr ""
+
+#: imagina-login.php:1997
+msgid "Sin foco automático"
+msgstr ""
+
+#: imagina-login.php:1997
+msgid "El cursor no salta solo al campo de usuario al cargar la página."
+msgstr ""
+
+#: imagina-login.php:2002
+#: imagina-login.php:2003
+msgid "CSS personalizado"
+msgstr ""
+
+#: imagina-login.php:2002
+msgid "Se aplica al final, por encima del diseño elegido. Por seguridad se eliminan etiquetas HTML, @import y javascript:."
+msgstr ""
+
+#: imagina-login.php:2010
+msgid "Exportar"
+msgstr ""
+
+#: imagina-login.php:2010
+msgid "Incluye los ajustes guardados y las direcciones de las imágenes usadas."
+msgstr ""
+
+#: imagina-login.php:2011
+msgid "Descargar ajustes (.json)"
+msgstr ""
+
+#: imagina-login.php:2014
+msgid "Importar"
+msgstr ""
+
+#: imagina-login.php:2014
+msgid "Reemplaza los ajustes actuales. Las imágenes se buscan en tu biblioteca de medios por su dirección; si no existen, quedan vacías."
+msgstr ""
+
+#: imagina-login.php:2018
+msgid "Archivo de ajustes (.json)"
+msgstr ""
+
+#: imagina-login.php:2020
+msgid "Importar ajustes"
+msgstr ""
+
+#: imagina-login.php:2025
+msgid "Restaurar por defecto"
+msgstr ""
+
+#: imagina-login.php:2025
+msgid "Vuelve a los ajustes de fábrica. Tu logo y tus imágenes siguen en la biblioteca de medios, pero dejan de usarse. No se puede deshacer."
+msgstr ""
+
+#: imagina-login.php:2028
+msgid "Restaurar por Defecto"
+msgstr ""
+
+#: imagina-login.php:2040
+msgid "Escritorio"
+msgstr ""
+
+#: imagina-login.php:2041
+msgid "Tableta"
+msgstr ""
+
+#: imagina-login.php:2042
+msgid "Móvil"
+msgstr ""
+
+#: imagina-login.php:2045
+msgid "Cerrar"
+msgstr ""
+
+#: imagina-login.php:2047
+msgid "Vista previa del login"
+msgstr ""
+
+#: imagina-login.php:2048
+msgid "Muestra el login real con los cambios sin guardar. Recuerda pulsar \"Guardar cambios\"."
+msgstr ""
+
+#: imagina-login.php:2061
+msgid "Color de fondo de la página"
+msgstr ""
+
+#: imagina-login.php:2069
+#: imagina-login.php:2378
+msgid "Imagen de fondo"
+msgstr ""
+
+#: imagina-login.php:2069
+#: imagina-login.php:2124
+#: imagina-login.php:2384
+msgid "No hay imagen seleccionada"
+msgstr ""
+
+#: imagina-login.php:2069
+msgid "JPG, PNG o WebP. Para que se vea nítida, usa al menos 1920×1080 px."
+msgstr ""
+
+#: imagina-login.php:2073
+msgid "Video de tu biblioteca"
+msgstr ""
+
+#. translators: %s: video service name (YouTube, Vimeo or video file)
+#: imagina-login.php:2077
+#, php-format
+msgid "Detectado: %s. Se usará en lugar del video subido."
+msgstr ""
+
+#: imagina-login.php:2079
+msgid "Enlace no reconocido. Usa un link de YouTube, Vimeo o un archivo .mp4/.webm."
+msgstr ""
+
+#: imagina-login.php:2081
+msgid "Pega un enlace de YouTube, Vimeo o un archivo directo (.mp4, .webm). Si lo llenas, tiene prioridad sobre el video subido."
+msgstr ""
+
+#: imagina-login.php:2085
+msgid "O un video externo (enlace)"
+msgstr ""
+
+#: imagina-login.php:2089
+msgid "Capa sobre el video"
+msgstr ""
+
+#: imagina-login.php:2089
+msgid "Oscurece el video para que el formulario se lea mejor. Ej.: rgba(0,0,0,0.5) = negro al 50 %."
+msgstr ""
+
+#: imagina-login.php:2090
+msgid "Los videos se reproducen automáticamente sin sonido. Recomendamos videos cortos (10-30 segundos) en loop."
+msgstr ""
+
+#: imagina-login.php:2102
+#: imagina-login.php:2398
+msgid "Imágenes de la presentación"
+msgstr ""
+
+#: imagina-login.php:2104
+msgid "Elegir imágenes"
+msgstr ""
+
+#: imagina-login.php:2105
+msgid "Elige 2 o más imágenes. Se alternan con un fundido suave."
+msgstr ""
+
+#: imagina-login.php:2107
+msgid "Segundos por imagen"
+msgstr ""
+
+#: imagina-login.php:2107
+msgid "Si el visitante tiene activado \"reducir movimiento\" en su sistema, se queda en la primera imagen."
+msgstr ""
+
+#: imagina-login.php:2116
+msgid "Color de fondo del logo"
+msgstr ""
+
+#: imagina-login.php:2124
+msgid "Imagen de fondo del área"
+msgstr ""
+
+#: imagina-login.php:2124
+msgid "Para el área del logo, recomendamos imágenes cuadradas (ej: 500×500px)"
+msgstr ""
+
+#: imagina-login.php:2125
+msgid "Capa sobre la imagen"
+msgstr ""
+
+#: imagina-login.php:2125
+msgid "Agrega una capa semitransparente sobre la imagen para que tu logo sea más visible. Usa \"transparent\" para quitar el overlay."
+msgstr ""
+
+#: imagina-login.php:2136
+msgid "Tipo de degradado"
+msgstr ""
+
+#: imagina-login.php:2137
+msgid "Lineal"
+msgstr ""
+
+#: imagina-login.php:2138
+msgid "Radial"
+msgstr ""
+
+#: imagina-login.php:2140
+msgid "Dirección"
+msgstr ""
+
+#: imagina-login.php:2141
+msgid "Vertical (arriba → abajo)"
+msgstr ""
+
+#: imagina-login.php:2142
+msgid "Horizontal (izq → der)"
+msgstr ""
+
+#: imagina-login.php:2143
+msgid "Diagonal ↗"
+msgstr ""
+
+#: imagina-login.php:2144
+msgid "Diagonal ↙"
+msgstr ""
+
+#: imagina-login.php:2146
+msgid "Color inicial"
+msgstr ""
+
+#: imagina-login.php:2147
+msgid "Color final"
+msgstr ""
+
+#: imagina-login.php:2202
+msgid "Cambiar"
+msgstr ""
+
+#: imagina-login.php:2202
+msgid "Subir"
+msgstr ""
+
+#: imagina-login.php:2204
+#: imagina-login.php:2229
+msgid "Quitar"
+msgstr ""
+
+#: imagina-login.php:2216
+#: imagina-login.php:2392
+msgid "No hay video seleccionado"
+msgstr ""
+
+#: imagina-login.php:2227
+#: imagina-login.php:2387
+msgid "Cambiar Video"
+msgstr ""
+
+#: imagina-login.php:2227
+#: imagina-login.php:2388
+msgid "Subir Video"
+msgstr ""
+
+#: imagina-login.php:2231
+msgid "Formatos: MP4, WebM, OGG | Tamaño máximo: 50MB"
+msgstr ""
+
+#: imagina-login.php:2308
+msgid "Color de etiquetas"
+msgstr ""
+
+#: imagina-login.php:2309
+msgid "Color del botón"
+msgstr ""
+
+#: imagina-login.php:2310
+msgid "Color botón (hover)"
+msgstr ""
+
+#: imagina-login.php:2311
+msgid "Color de enlaces"
+msgstr ""
+
+#: imagina-login.php:2319
+msgid "Vista previa de colores"
+msgstr ""
+
+#: imagina-login.php:2321
+msgid "Etiqueta de ejemplo"
+msgstr ""
+
+#: imagina-login.php:2323
+msgid "Botón de ejemplo"
+msgstr ""
+
+#: imagina-login.php:2325
+msgid "Botón hover"
+msgstr ""
+
+#: imagina-login.php:2327
+msgid "Enlace de ejemplo"
+msgstr ""
+
+#: imagina-login.php:2336
+msgid "Tipo de transición"
+msgstr ""
+
+#: imagina-login.php:2337
+msgid "Aparición gradual (Fade)"
+msgstr ""
+
+#: imagina-login.php:2338
+msgid "Deslizar desde arriba"
+msgstr ""
+
+#: imagina-login.php:2339
+msgid "Zoom suave"
+msgstr ""
+
+#: imagina-login.php:2344
+msgid "Velocidad"
+msgstr ""
+
+#: imagina-login.php:2345
+msgid "Delay"
+msgstr ""
+
+#: imagina-login.php:2351
+msgid "Secuencia de animación"
+msgstr ""
+
+#: imagina-login.php:2352
+msgid "Fondo: inmediato"
+msgstr ""
+
+#: imagina-login.php:2374
+msgid "Cargando..."
+msgstr ""
+
+#: imagina-login.php:2375
+msgid "Subiendo..."
+msgstr ""
+
+#: imagina-login.php:2376
+msgid "Seleccionar imagen"
+msgstr ""
+
+#: imagina-login.php:2377
+msgid "Usar esta imagen"
+msgstr ""
+
+#: imagina-login.php:2379
+msgid "Cambiar Imagen"
+msgstr ""
+
+#: imagina-login.php:2380
+msgid "Subir Imagen"
+msgstr ""
+
+#: imagina-login.php:2381
+msgid "Imagen subida correctamente"
+msgstr ""
+
+#: imagina-login.php:2382
+msgid "Imagen eliminada"
+msgstr ""
+
+#: imagina-login.php:2383
+msgid "¿Estás seguro de que quieres quitar esta imagen?"
+msgstr ""
+
+#: imagina-login.php:2385
+msgid "Seleccionar video de fondo"
+msgstr ""
+
+#: imagina-login.php:2386
+msgid "Usar este video"
+msgstr ""
+
+#: imagina-login.php:2389
+msgid "Video subido correctamente"
+msgstr ""
+
+#: imagina-login.php:2390
+msgid "Video eliminado"
+msgstr ""
+
+#: imagina-login.php:2391
+msgid "¿Estás seguro de que quieres quitar este video?"
+msgstr ""
+
+#: imagina-login.php:2393
+msgid "El video es demasiado grande. Máximo permitido: 50MB"
+msgstr ""
+
+#: imagina-login.php:2394
+msgid "Tu navegador no soporta videos HTML5."
+msgstr ""
+
+#: imagina-login.php:2395
+msgid "Tamaño"
+msgstr ""
+
+#: imagina-login.php:2396
+msgid "El video se reproducirá automáticamente sin sonido en el login"
+msgstr ""
+
+#: imagina-login.php:2397
+msgid "¿Estás seguro de que quieres restaurar todas las configuraciones por defecto? Esta acción no se puede deshacer."
+msgstr ""
+
+#: imagina-login.php:2399
+msgid "Usar estas imágenes"
+msgstr ""
+
+#: imagina-login.php:2402
+msgid "Actualizando…"
+msgstr ""
+
+#: imagina-login.php:2403
+msgid "Actualizado"
+msgstr ""
+
+#: imagina-login.php:2404
+msgid "No se pudo actualizar"
+msgstr ""
+
+#: imagina-login.php:2406
+msgid "Diseño aplicado. Revísalo en la vista previa y pulsa \"Guardar cambios\" para conservarlo."
+msgstr ""
