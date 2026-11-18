@@ -99,6 +99,7 @@ jQuery(document).ready(function($) {
         
         // Cambiar estado del botón
         const originalText = button.html();
+        let picked = false;
         button.html('<span class="dashicons dashicons-update spin"></span> ' + t('loading')).prop('disabled', true);
 
         const mediaFrame = wp.media({
@@ -114,6 +115,7 @@ jQuery(document).ready(function($) {
 
         mediaFrame.on('select', function() {
             const attachment = mediaFrame.state().get('selection').first().toJSON();
+            picked = true;
             inputField.val(attachment.id).trigger('change');
             
             // Crear preview moderno
@@ -125,14 +127,16 @@ jQuery(document).ready(function($) {
             
             // Mostrar botón de quitar y actualizar texto
             removeButton.show();
-            button.html('<span class="dashicons dashicons-update"></span> ' + t('changeImage'));
+            button.html('<span class="dashicons dashicons-upload"></span> ' + t('changeImage'));
             
             // Mostrar notificación de éxito
             showNotification(t('imageUploaded'), 'success');
         });
 
         mediaFrame.on('close', function() {
-            button.html(originalText).prop('disabled', false);
+            // Solo restaurar el texto si no se eligió nada (si no, pisaría "Cambiar")
+            button.prop('disabled', false);
+            if (!picked) button.html(originalText);
         });
 
         mediaFrame.open();
@@ -148,6 +152,7 @@ jQuery(document).ready(function($) {
         
         // Cambiar estado del botón
         const originalText = button.html();
+        let picked = false;
         button.html('<span class="dashicons dashicons-update spin"></span> ' + t('uploading')).prop('disabled', true);
 
         const mediaFrame = wp.media({
@@ -163,9 +168,11 @@ jQuery(document).ready(function($) {
 
         mediaFrame.on('select', function() {
             const attachment = mediaFrame.state().get('selection').first().toJSON();
+            picked = true;
             
             // Validar tamaño del archivo (50MB = 52428800 bytes)
             if (attachment.filesizeInBytes && attachment.filesizeInBytes > 52428800) {
+                picked = false;
                 showNotification(t('videoTooBig'), 'error');
                 button.html(originalText).prop('disabled', false);
                 return;
@@ -174,15 +181,8 @@ jQuery(document).ready(function($) {
             inputField.val(attachment.id).trigger('change');
             
             // Crear preview del video
-            const videoElement = `<video controls style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-                <source src="${attachment.url}" type="${attachment.mime}">
-                ${t('videoNoSupport')}
-            </video>
-            <div style="margin-top: 10px; padding: 10px; background: #f0f9ff; border-radius: 6px; font-size: 13px; color: #0369a1;">
-                <strong>📁 ${attachment.filename}</strong><br>
-                📏 ${t('size')}: ${formatFileSize(attachment.filesizeInBytes || 0)}<br>
-                ⏱️ ${t('videoAutoplay')}
-            </div>`;
+            const videoElement = `<video controls muted preload="metadata"><source src="${attachment.url}" type="${attachment.mime}">${t('videoNoSupport')}</video>
+            <p class="imagina-help">${attachment.filename} · ${formatFileSize(attachment.filesizeInBytes || 0)}</p>`;
             
             previewContainer.html(videoElement);
             
@@ -195,7 +195,9 @@ jQuery(document).ready(function($) {
         });
 
         mediaFrame.on('close', function() {
-            button.html(originalText).prop('disabled', false);
+            // Solo restaurar el texto si no se eligió nada (si no, pisaría "Cambiar")
+            button.prop('disabled', false);
+            if (!picked) button.html(originalText);
         });
 
         mediaFrame.open();
@@ -214,12 +216,7 @@ jQuery(document).ready(function($) {
         const previewContainer = button.closest('.imagina-media-uploader').find('.imagina-media-preview');
 
         inputField.val('').trigger('change');
-        previewContainer.html(`
-            <div style="padding: 40px; text-align: center; color: #9ca3af; border: 2px dashed #d1d5db; border-radius: 8px;">
-                <span class="dashicons dashicons-format-image" style="font-size: 32px; margin-bottom: 10px; display: block;"></span>
-                <p>${t('noImage')}</p>
-            </div>
-        `);
+        previewContainer.html(`<div class="imagina-media-empty"><span class="dashicons dashicons-format-image" aria-hidden="true"></span><p>${t('noImage')}</p></div>`);
         button.hide();
         uploadButton.html('<span class="dashicons dashicons-upload"></span> ' + t('uploadImage'));
         
@@ -238,12 +235,7 @@ jQuery(document).ready(function($) {
         const previewContainer = button.closest('.imagina-media-uploader').find('.imagina-media-preview');
 
         inputField.val('').trigger('change');
-        previewContainer.html(`
-            <div style="padding: 40px; text-align: center; color: #9ca3af; border: 2px dashed #d1d5db; border-radius: 8px;">
-                <span class="dashicons dashicons-video-alt3" style="font-size: 32px; margin-bottom: 10px; display: block;"></span>
-                <p>${t('noVideo')}</p>
-            </div>
-        `);
+        previewContainer.html(`<div class="imagina-media-empty"><span class="dashicons dashicons-video-alt3" aria-hidden="true"></span><p>${t('noVideo')}</p></div>`);
         button.hide();
         uploadButton.html('<span class="dashicons dashicons-video-alt3"></span> ' + t('uploadVideo'));
         

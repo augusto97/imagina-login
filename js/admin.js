@@ -2,17 +2,11 @@
 function ilT(key) { return (window.ilAdmin && ilAdmin.i18n && ilAdmin.i18n[key]) || key; }
     // JavaScript para el panel moderno
 document.addEventListener('DOMContentLoaded', function() {
-    // Manejar selección de templates
+    // Plantillas: resalta la tarjeta elegida (con clic o con el teclado)
     const templateCards = document.querySelectorAll('.imagina-template-card');
-    templateCards.forEach(card => {
-        card.addEventListener('click', function() {
-            // Remover clase active de todas las cards
-            templateCards.forEach(c => c.classList.remove('active'));
-            // Agregar clase active a la card seleccionada
-            this.classList.add('active');
-            // Marcar el radio button
-            const radio = this.querySelector('input[type="radio"]');
-            if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+    document.querySelectorAll('input[name="il_login_template"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            templateCards.forEach(c => c.classList.toggle('active', c.contains(this) && this.checked));
         });
     });
 
@@ -139,27 +133,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Funciones para toggles
-function toggleColorOptions(checkbox) {
-    const controls = document.getElementById('custom-color-controls');
-    if (checkbox.checked) {
-        controls.style.display = 'block';
-        controls.style.animation = 'fadeInUp 0.3s ease';
-    } else {
-        controls.style.display = 'none';
-    }
-}
-
-function toggleTransitionOptions(checkbox) {
-    const controls = document.getElementById('transition-controls');
-    if (checkbox.checked) {
-        controls.style.display = 'block';
-        controls.style.animation = 'fadeInUp 0.3s ease';
-    } else {
-        controls.style.display = 'none';
-    }
-}
-
 function toggleBorderColor(checkbox) {
     const colorInput = checkbox.closest('.imagina-control-group').querySelector('input[name="il_logo_area_border_color"]');
     if (!checkbox.checked) {
@@ -169,6 +142,7 @@ function toggleBorderColor(checkbox) {
         colorInput.type = 'color';
         if (!colorInput.value || colorInput.value === '') colorInput.value = '#e3e8ee';
     }
+    colorInput.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 function confirmReset() {
@@ -177,30 +151,6 @@ function confirmReset() {
         window.location.href = ilAdmin.resetUrl;
     }
 }
-
-    function updateDurationDisplay(slider) { /* conservado por compatibilidad; el texto lo actualiza admin.js */ return;
-    const valueDisplay = slider.parentNode.querySelector(".imagina-slider-value");
-    if (valueDisplay) {
-        valueDisplay.textContent = slider.value + "s";
-    }
-}
-
-function updateTransitionPreview() {
-    const select = document.querySelector("select[name=\"il_transition_type\"]");
-    const demos = document.querySelectorAll(".transition-demo");
-    
-    demos.forEach(demo => {
-        demo.classList.remove("active");
-        if (demo.dataset.type === select.value) {
-            demo.classList.add("active");
-        }
-    });
-}
-
-// Inicializar preview
-document.addEventListener("DOMContentLoaded", function() {
-    updateTransitionPreview();
-});
 
 // Presentación de fondo: elegir varias imágenes de la biblioteca
 jQuery(function ($) {
@@ -280,11 +230,13 @@ jQuery(function ($) {
     $('#il-live-preview-toggle').on('click', function () {
         var open = $drawer.prop('hidden');
         $drawer.prop('hidden', !open);
+        $(this).attr('aria-pressed', open ? 'true' : 'false');
         $('body').toggleClass('il-preview-open', open);
         if (open) { fit(); refresh(); }
     });
     $drawer.on('click', '.il-preview-close', function () {
         $drawer.prop('hidden', true); $('body').removeClass('il-preview-open');
+        $('#il-live-preview-toggle').attr('aria-pressed', 'false');
     });
     $drawer.on('click', '[data-device]', function () {
         device = $(this).data('device');
@@ -338,4 +290,75 @@ jQuery(function ($) {
         });
     }
     $(document).on('input change', '[name="il_label_color"], [name="il_button_color"], [name="il_button_hover_color"], [name="il_link_color"]', paint);
+});
+
+// ===== Pestañas =====
+// La pestaña activa viaja en la URL (il_tab) y en el "referer" del formulario,
+// así al guardar se vuelve a la misma pestaña.
+jQuery(function ($) {
+    var $tabs = $('.il-nav [role="tab"]');
+    if (!$tabs.length) return;
+
+    function show(id, focus) {
+        var $tab = $tabs.filter('[data-tab="' + id + '"]');
+        if (!$tab.length) return;
+        $tabs.attr({ 'aria-selected': 'false', tabindex: '-1' });
+        $tab.attr({ 'aria-selected': 'true', tabindex: '0' });
+        $('.il-panel').each(function () { this.hidden = this.dataset.tab !== id; });
+        if (focus) $tab.trigger('focus');
+        try {
+            var url = new URL(window.location.href);
+            ['settings-updated', 'il_reset', 'il_import'].forEach(function (k) { url.searchParams.delete(k); });
+            url.searchParams.set('il_tab', id);
+            window.history.replaceState(null, '', url);
+            $('#il-settings-form input[name="_wp_http_referer"]').val(url.pathname + url.search);
+        } catch (e) {}
+        // Al cambiar de pestaña, volver arriba si el contenido quedó fuera de vista
+        var top = $('.il-layout').offset().top - 100;
+        if (window.scrollY > top) window.scrollTo({ top: Math.max(top, 0) });
+    }
+
+    $tabs.on('click', function () { show(this.dataset.tab, false); });
+    $tabs.on('keydown', function (e) {
+        var keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        var i = $tabs.index(this), n = $tabs.length, next = null;
+        if (keys[e.key]) next = (i + keys[e.key] + n) % n;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = n - 1;
+        if (next === null) return;
+        e.preventDefault();
+        show($tabs[next].dataset.tab, true);
+    });
+    show($tabs.filter('[aria-selected="true"]').data('tab') || $tabs.first().data('tab'), false);
+});
+
+// ===== Opciones que dependen de un interruptor =====
+jQuery(function ($) {
+    $(document).on('change', '[data-il-reveal]', function () {
+        $(this.dataset.ilReveal).prop('hidden', !this.checked);
+    });
+});
+
+// ===== Aviso de cambios sin guardar =====
+jQuery(function ($) {
+    var $form = $('#il-settings-form');
+    if (!$form.length) return;
+    // Solo cuentan los ajustes del plugin (el "referer" cambia al cambiar de pestaña)
+    function state() {
+        return $.param($form.serializeArray().filter(function (f) { return f.name.indexOf('il_') === 0; }));
+    }
+    var initial = state(), saving = false;
+    function check() {
+        $('.imagina-login-admin').toggleClass('is-dirty', state() !== initial);
+    }
+    $form.on('input change', check);
+    // Los selectores de medios cambian campos ocultos: revisar también tras cada clic
+    $(document).on('click', '.imagina-login-admin', function () { setTimeout(check, 0); });
+    $form.on('submit', function () { saving = true; });
+    $(window).on('beforeunload', function (e) {
+        if (saving || state() === initial) return;
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+    });
 });

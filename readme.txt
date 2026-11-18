@@ -3,7 +3,7 @@ Contributors: augusto97
 Tags: login, custom login, login page, login customizer, dark mode
 Requires at least: 6.1
 Tested up to: 7.1
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -75,6 +75,14 @@ Sí, el plugin funciona correctamente en instalaciones de WordPress Multisite.
 5.  Ejemplo del selector de contraseña visible/oculto.
 
 == Changelog ==
+
+= 2.5.0 =
+* 🎨 **NUEVO:** Panel de ajustes rediseñado. Los ajustes se reparten en 8 pestañas (Diseño, Fondo, Logo, Colores y fuente, Formulario, Animaciones, Avanzado, e Importar y exportar) en lugar de una sola página larga.
+* 💾 **NUEVO:** Barra superior fija con "Guardar cambios", vista previa y "Ver Login", siempre a mano. Al guardar vuelves a la misma pestaña.
+* ⚠️ **NUEVO:** Aviso de "Cambios sin guardar" y confirmación al salir de la página sin guardar.
+* 🧩 **MEJORA:** Opciones relacionadas juntas: el enlace del logo pasa a la pestaña Logo, el error genérico a Seguridad, y "Restaurar por defecto" a Importar y exportar. Las opciones que dependen de un interruptor solo aparecen al activarlo.
+* ♿ **MEJORA:** Pestañas, plantillas y tipos de fondo se manejan con el teclado.
+* 🐛 **FIX:** Tras elegir una imagen o video, el botón volvía a decir "Subir" en lugar de "Cambiar".
 
 = 2.4.1 =
 * 🐛 **FIX:** Verificación del correo de administración: el título salía como un bloque gris enorme (recibía el estilo del área del logo) y el formulario sin márgenes ni estilos.
