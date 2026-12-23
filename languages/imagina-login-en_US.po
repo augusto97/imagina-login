@@ -1,1030 +1,1244 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Imagina Login 2.4.0\n"
-"Report-Msgid-Bugs-To: https://github.com/augusto97/imagina-login/issues\n"
-"Last-Translator: IMAGINA WP\n"
-"Language-Team: English\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-11T22:17:55+00:00\n"
-"PO-Revision-Date: 2026-11-11 00:00+0000\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Language: en_US\n"
+"Language-Team: English\n"
+"Last-Translator: IMAGINA WP\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-23T09:01:16+00:00\n"
+"POT-Creation-Date: 2026-11-11T22:17:55+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"Project-Id-Version: Imagina Login 2.6.0\n"
+"Report-Msgid-Bugs-To: https://github.com/augusto97/imagina-login/issues\n"
 "X-Domain: imagina-login\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: imagina-login.php
+#: imagina-login.php:3
 msgid "Imagina Login"
 msgstr "Imagina Login"
 
 #. Plugin URI of the plugin
-#: imagina-login.php
+#: imagina-login.php:4
 msgid "https://imaginawp.com"
 msgstr "https://imaginawp.com"
 
 #. Description of the plugin
-#: imagina-login.php
-msgid "Personaliza la página de login de WordPress: 9 diseños, fondos con imagen, video o presentación, vista previa en vivo, modo oscuro, tipografías y textos propios."
-msgstr "Customize the WordPress login page: 9 layouts, image, video or slideshow backgrounds, live preview, dark mode, fonts and custom texts."
+#: imagina-login.php:5
+msgid "Personaliza la página de login de WordPress: 9 diseños, fondos con imagen, video o presentación, vista previa en vivo, modo oscuro, tipografías, textos propios y redirección por rol."
+msgstr "Customize the WordPress login page: 9 layouts, image, video or slideshow backgrounds, live preview, dark mode, fonts, your own texts and redirects by role."
 
 #. Author of the plugin
-#: imagina-login.php
+#: imagina-login.php:7
 msgid "IMAGINA WP"
 msgstr "IMAGINA WP"
 
 #. Author URI of the plugin
-#: imagina-login.php
+#: imagina-login.php:8
 msgid "https://imaginawp.com/"
 msgstr "https://imaginawp.com/"
 
+#: includes/admin/fields.php:98
+#: includes/admin/fields.php:123
+#: includes/admin/page.php:666
+msgid "Cambiar"
+msgstr "Change"
+
+#: includes/admin/fields.php:98
+#: includes/admin/fields.php:123
+#: includes/admin/page.php:667
+msgid "Subir"
+msgstr "Upload"
+
+#: includes/admin/fields.php:100
+#: includes/admin/fields.php:125
+msgid "Quitar"
+msgstr "Remove"
+
+#: includes/admin/fields.php:112
+#: includes/admin/page.php:664
+msgid "No hay video seleccionado"
+msgstr "No video selected"
+
+#: includes/admin/fields.php:127
+msgid "MP4 o WebM. Mejor si dura 10-30 segundos y pesa menos de 10 MB."
+msgstr "MP4 or WebM. Best if it lasts 10-30 seconds and is under 10 MB."
+
+#: includes/admin/fields.php:186
+#: includes/admin/page.php:310
+#: includes/admin/page.php:676
+msgid "De la plantilla"
+msgstr "From the template"
+
+#. translators: %s: color field name
+#: includes/admin/fields.php:188
+#, php-format
+msgid "%s: volver al de la plantilla"
+msgstr "%s: use the template's color"
+
+#: includes/admin/fields.php:189
+msgid "Volver al de la plantilla"
+msgstr "Use the template's color"
+
+#: includes/admin/fields.php:230
+msgid "Color de la capa"
+msgstr "Overlay color"
+
+#: includes/admin/fields.php:232
+#: includes/admin/fields.php:234
+msgid "Sin capa"
+msgstr "No overlay"
+
+#: includes/admin/fields.php:233
+msgid "Opacidad de la capa"
+msgstr "Overlay opacity"
+
+#: includes/admin/page.php:19
+msgid "Ajustes"
+msgstr "Settings"
+
+#: includes/admin/page.php:44
+msgid "Diseño"
+msgstr "Design"
+
+#: includes/admin/page.php:44
+msgid "Elige la plantilla del login o empieza con un diseño completo."
+msgstr "Choose the login template or start from a complete design."
+
+#: includes/admin/page.php:45
+msgid "Fondo"
+msgstr "Background"
+
+#: includes/admin/page.php:45
+msgid "Lo que se ve detrás del formulario: color, degradado, imagen, video o presentación."
+msgstr "What shows behind the form: color, gradient, image, video or slideshow."
+
+#: includes/admin/page.php:46
+#: includes/admin/page.php:261
+#: includes/admin/page.php:626
+#: includes/admin/page.php:671
+msgid "Logo"
+msgstr "Logo"
+
+#: includes/admin/page.php:46
+msgid "Tu logo, su tamaño y el área donde aparece."
+msgstr "Your logo, its size and the area where it appears."
+
+#: includes/admin/page.php:47
+msgid "Estilo"
+msgstr "Style"
+
+#: includes/admin/page.php:47
+msgid "Colores, forma del formulario, tipografía y modo oscuro."
+msgstr "Colors, form shape, font and dark mode."
+
+#: includes/admin/page.php:48
+msgid "Textos y enlaces"
+msgstr "Texts and links"
+
+#: includes/admin/page.php:48
+msgid "Lo que dice cada pantalla y qué enlaces se muestran."
+msgstr "What each screen says and which links are shown."
+
+#: includes/admin/page.php:49
+#: includes/admin/page.php:509
+msgid "Acceso"
+msgstr "Access"
+
+#: includes/admin/page.php:49
+msgid "A dónde va cada persona al entrar o salir, y qué dicen los errores."
+msgstr "Where each person goes after logging in or out, and what errors say."
+
+#: includes/admin/page.php:50
+msgid "Animaciones"
+msgstr "Animations"
+
+#: includes/admin/page.php:50
+msgid "Cómo aparecen el logo y el formulario al cargar la página."
+msgstr "How the logo and the form appear when the page loads."
+
+#: includes/admin/page.php:51
+msgid "CSS propio"
+msgstr "Custom CSS"
+
+#: includes/admin/page.php:51
+msgid "Para cambios que no están en las demás pestañas."
+msgstr "For changes not covered by the other tabs."
+
+#: includes/admin/page.php:52
+msgid "Importar y exportar"
+msgstr "Import and export"
+
+#: includes/admin/page.php:52
+msgid "Copia tus ajustes a otro sitio, guarda una copia o vuelve a empezar."
+msgstr "Copy your settings to another site, keep a backup or start over."
+
+#: includes/admin/page.php:62
+msgid "Clásico Dos Columnas"
+msgstr "Classic Two Columns"
+
+#: includes/admin/page.php:62
+msgid "Logo a la izquierda, formulario a la derecha. Ideal para empresas corporativas."
+msgstr "Logo on the left, form on the right. Ideal for corporate sites."
+
+#: includes/admin/page.php:64
+msgid "Centrado Compacto"
+msgstr "Compact Centered"
+
+#: includes/admin/page.php:64
+msgid "Caja pequeña flotante sobre fondo. Ideal para sitios minimalistas."
+msgstr "Small floating box over the background. Ideal for minimalist sites."
+
+#: includes/admin/page.php:66
+msgid "Glassmorphism"
+msgstr "Glassmorphism"
+
+#: includes/admin/page.php:66
+msgid "Efecto cristal moderno sobre fondo. Para startups tech y apps premium."
+msgstr "Modern glass effect over the background. For tech startups and premium apps."
+
+#: includes/admin/page.php:68
+msgid "Pantalla Completa"
+msgstr "Full Screen"
+
+#: includes/admin/page.php:68
+msgid "Login cubre toda la pantalla. Ideal para aplicaciones web y SaaS."
+msgstr "The login covers the whole screen. Ideal for web apps and SaaS."
+
+#: includes/admin/page.php:70
+msgid "Pantalla Dividida"
+msgstr "Split Screen"
+
+#: includes/admin/page.php:70
+msgid "Split 60/40 con efecto visual impactante. Para agencias creativas."
+msgstr "60/40 split with a striking visual effect. For creative agencies."
+
+#: includes/admin/page.php:72
+msgid "Sidebar Izquierda"
+msgstr "Left Sidebar"
+
+#: includes/admin/page.php:72
+msgid "Panel lateral izquierdo full height. Variante invertida del sidebar."
+msgstr "Full-height left side panel. Mirrored version of the sidebar."
+
+#: includes/admin/page.php:74
+msgid "Sidebar Derecha"
+msgstr "Right Sidebar"
+
+#: includes/admin/page.php:74
+msgid "Panel lateral derecho full height. Perfecto para intranets y sistemas de gestión."
+msgstr "Full-height right side panel. Perfect for intranets and management systems."
+
+#: includes/admin/page.php:76
+msgid "Sidebar 50/50 Izquierda"
+msgstr "50/50 Left Sidebar"
+
+#: includes/admin/page.php:76
+msgid "Diseño equilibrado 50/50 con sidebar izquierdo. Balance con énfasis izquierdo."
+msgstr "Balanced 50/50 layout with a left sidebar. Balance with a left emphasis."
+
+#: includes/admin/page.php:78
+msgid "Sidebar 50/50 Derecha"
+msgstr "50/50 Right Sidebar"
+
+#: includes/admin/page.php:78
+msgid "Diseño equilibrado 50/50 con sidebar derecho. Perfecto para balance visual."
+msgstr "Balanced 50/50 layout with a right sidebar. Great for visual balance."
+
+#: includes/admin/page.php:107
+msgid "Personaliza tu página de login de WordPress"
+msgstr "Customize your WordPress login page"
+
+#: includes/admin/page.php:111
+msgid "Cambios sin guardar"
+msgstr "Unsaved changes"
+
+#: includes/admin/page.php:112
+#: includes/admin/page.php:114
+#: includes/admin/page.php:519
+msgid "Vista previa en vivo"
+msgstr "Live preview"
+
+#: includes/admin/page.php:117
+msgid "Ver Login (se abre en una pestaña nueva)"
+msgstr "View Login (opens in a new tab)"
+
+#: includes/admin/page.php:117
+msgid "Abre el login con los ajustes guardados en una pestaña nueva"
+msgstr "Opens the login with the saved settings in a new tab"
+
+#: includes/admin/page.php:119
+msgid "Ver Login"
+msgstr "View Login"
+
+#: includes/admin/page.php:124
+msgid "Guardar cambios"
+msgstr "Save changes"
+
+#: includes/admin/page.php:139
+msgid "Secciones de ajustes"
+msgstr "Settings sections"
+
+#: includes/admin/page.php:185
+msgid "Plantilla"
+msgstr "Template"
+
+#: includes/admin/page.php:185
+msgid "La estructura del login. Todas se adaptan a móviles."
+msgstr "The layout of the login. All of them adapt to mobile."
+
+#: includes/admin/page.php:200
+msgid "Diseños rápidos"
+msgstr "Quick designs"
+
+#: includes/admin/page.php:200
+msgid "Aplica plantilla, fondo, colores y tipografía de una vez; luego ajústalo a tu gusto. No cambia tu logo ni tus textos."
+msgstr "Applies template, background, colors and typography at once; then fine-tune it. It doesn't change your logo or your texts."
+
+#: includes/admin/page.php:216
+#: includes/admin/page.php:217
+msgid "Tipo de fondo"
+msgstr "Background type"
+
+#: includes/admin/page.php:218
+#: includes/admin/page.php:278
+msgid "Color"
+msgstr "Color"
+
+#: includes/admin/page.php:219
+#: includes/admin/page.php:279
+msgid "Degradado"
+msgstr "Gradient"
+
+#: includes/admin/page.php:220
+#: includes/admin/page.php:280
+msgid "Imagen"
+msgstr "Image"
+
+#: includes/admin/page.php:221
+msgid "Video"
+msgstr "Video"
+
+#: includes/admin/page.php:222
+msgid "Presentación"
+msgstr "Slideshow"
+
+#: includes/admin/page.php:226
+msgid "Color de fondo de la página"
+msgstr "Page background color"
+
+#: includes/admin/page.php:234
+msgid "Imagen de fondo"
+msgstr "Background image"
+
+#: includes/admin/page.php:234
+#: includes/admin/page.php:289
+#: includes/admin/page.php:661
+msgid "No hay imagen seleccionada"
+msgstr "No image selected"
+
+#: includes/admin/page.php:234
+msgid "JPG, PNG o WebP de 1920×1080 px o más. Cada visitante recibe una copia del tamaño de su pantalla."
+msgstr "JPG, PNG or WebP, 1920×1080 px or larger. Each visitor gets a copy sized for their screen."
+
+#: includes/admin/page.php:238
+msgid "Video de tu biblioteca"
+msgstr "Video from your library"
+
+#: includes/admin/page.php:240
+msgid "Imagen mientras carga"
+msgstr "Image while loading"
+
+#: includes/admin/page.php:240
+msgid "Se verá el color de fondo"
+msgstr "The background color will show"
+
+#: includes/admin/page.php:240
+msgid "Es también lo que ven los móviles (el video no se carga en ellos) y quien pide menos movimiento en su sistema."
+msgstr "It is also what phones show (they do not load the video), and what people who ask for less motion on their system see."
+
+#: includes/admin/page.php:241
+msgid "Capa sobre el video"
+msgstr "Video overlay"
+
+#: includes/admin/page.php:241
+msgid "Oscurece el video para que el formulario se lea mejor."
+msgstr "Darkens the video so the form is easier to read."
+
+#: includes/admin/page.php:242
+msgid "El video se reproduce sin sonido y en bucle. Los visitantes tienen un botón para pausarlo."
+msgstr "The video plays muted and on a loop. Visitors get a button to pause it."
+
+#: includes/admin/page.php:246
+msgid "Segundos por imagen"
+msgstr "Seconds per image"
+
+#: includes/admin/page.php:246
+msgid "Los visitantes tienen un botón para pausar. Quien pide menos movimiento en su sistema ve solo la primera imagen."
+msgstr "Visitors get a pause button. People who ask for less motion on their system see only the first image."
+
+#: includes/admin/page.php:251
+#: includes/admin/page.php:290
+msgid "Capa sobre la imagen"
+msgstr "Image overlay"
+
+#: includes/admin/page.php:251
+msgid "Oscurece o tiñe la imagen para que el formulario se lea mejor."
+msgstr "Darkens or tints the image so the form is easier to read."
+
+#: includes/admin/page.php:254
+msgid "En esta plantilla el texto blanco va directamente sobre la imagen o el video. Si es claro o tiene mucho detalle, usa una capa oscura del 40 % o más."
+msgstr "In this template, white text sits directly on the image or video. If it is light or very detailed, use a dark overlay of 40% or more."
+
+#: includes/admin/page.php:259
+msgid "Imagen del logo"
+msgstr "Logo image"
+
+#: includes/admin/page.php:261
+msgid "Usa el logo del tema"
+msgstr "Uses the theme logo"
+
+#: includes/admin/page.php:261
+msgid "Si no subes uno, se usa el logo del tema o el icono del sitio."
+msgstr "If you don't upload one, the theme logo or the site icon is used."
+
+#: includes/admin/page.php:262
+msgid "Logo para modo oscuro (opcional)"
+msgstr "Logo for dark mode (optional)"
+
+#: includes/admin/page.php:262
+msgid "Usa el mismo logo"
+msgstr "Uses the same logo"
+
+#: includes/admin/page.php:262
+msgid "Versión clara del logo para fondos oscuros. Solo se usa con el modo oscuro activo."
+msgstr "Light version of the logo for dark backgrounds. Only used when dark mode is active."
+
+#: includes/admin/page.php:263
+msgid "Enlace del logo"
+msgstr "Logo link"
+
+#: includes/admin/page.php:263
+msgid "A dónde lleva el clic en el logo. Vacío = página de inicio."
+msgstr "Where a click on the logo goes. Empty = home page."
+
+#: includes/admin/page.php:267
+msgid "Tamaño y espacio"
+msgstr "Size and spacing"
+
+#: includes/admin/page.php:269
+msgid "Ancho del logo"
+msgstr "Logo width"
+
+#: includes/admin/page.php:270
+msgid "Alto del logo"
+msgstr "Logo height"
+
+#: includes/admin/page.php:270
+msgid "El logo se ajusta dentro del ancho y el alto sin deformarse."
+msgstr "The logo fits inside the width and height without being distorted."
+
+#: includes/admin/page.php:271
+msgid "Espacio vertical del logo"
+msgstr "Logo vertical spacing"
+
+#: includes/admin/page.php:271
+msgid "Espacio arriba y abajo del logo."
+msgstr "Space above and below the logo."
+
+#: includes/admin/page.php:271
+#: includes/admin/page.php:317
+msgid "Auto"
+msgstr "Auto"
+
+#: includes/admin/page.php:272
+msgid "Línea bajo el logo"
+msgstr "Line below the logo"
+
+#: includes/admin/page.php:276
+#: includes/admin/page.php:277
+msgid "Fondo del área del logo"
+msgstr "Logo area background"
+
+#: includes/admin/page.php:276
+msgid "Las plantillas Pantalla Completa y Glassmorphism no usan este fondo: allí el logo va sobre el fondo de la página."
+msgstr "The Full Screen and Glassmorphism templates don't use this background: there the logo sits on the page background."
+
+#: includes/admin/page.php:283
+msgid "Color de fondo del logo"
+msgstr "Logo background color"
+
+#: includes/admin/page.php:289
+msgid "Imagen de fondo del área"
+msgstr "Area background image"
+
+#: includes/admin/page.php:289
+msgid "Mejor una imagen cuadrada de 1000×1000 px o más."
+msgstr "A square image of 1000×1000 px or larger works best."
+
+#: includes/admin/page.php:290
+msgid "Para que tu logo resalte sobre la imagen."
+msgstr "So your logo stands out over the image."
+
+#: includes/admin/page.php:296
+msgid "Colores principales"
+msgstr "Main colors"
+
+#: includes/admin/page.php:298
+msgid "Usar colores personalizados"
+msgstr "Use custom colors"
+
+#: includes/admin/page.php:298
+msgid "Si está apagado, el login usa el color principal de tu tema, ajustado para que siempre se lea."
+msgstr "When off, the login uses your theme's main color, adjusted so it is always readable."
+
+#: includes/admin/page.php:300
+msgid "Botón"
+msgstr "Button"
+
+#: includes/admin/page.php:301
+msgid "Botón al pasar el cursor"
+msgstr "Button on hover"
+
+#: includes/admin/page.php:302
+#: includes/admin/page.php:354
+msgid "Texto del botón"
+msgstr "Button text"
+
+#: includes/admin/page.php:303
+msgid "Etiquetas de los campos"
+msgstr "Field labels"
+
+#: includes/admin/page.php:304
+#: includes/admin/page.php:369
+msgid "Enlaces del pie"
+msgstr "Footer links"
+
+#: includes/admin/page.php:308
+msgid "Forma del formulario"
+msgstr "Form shape"
+
+#: includes/admin/page.php:311
+msgid "Rectas"
+msgstr "Square"
+
+#: includes/admin/page.php:312
+msgid "Suaves"
+msgstr "Soft"
+
+#: includes/admin/page.php:313
+msgid "Redondeadas"
+msgstr "Rounded"
+
+#: includes/admin/page.php:315
+msgid "Píldora"
+msgstr "Pill"
+
+#: includes/admin/page.php:317
+msgid "Ancho en pantallas grandes"
+msgstr "Width on large screens"
+
+#: includes/admin/page.php:317
+msgid "En móvil siempre ocupa el ancho disponible. Con dos columnas, el mínimo es 600 px."
+msgstr "On phones it always fills the available width. With two columns, the minimum is 600 px."
+
+#: includes/admin/page.php:318
+msgid "Esquinas de la tarjeta"
+msgstr "Card corners"
+
+#: includes/admin/page.php:319
+msgid "Esquinas de los campos"
+msgstr "Field corners"
+
+#: includes/admin/page.php:320
+msgid "Esquinas del botón"
+msgstr "Button corners"
+
+#: includes/admin/page.php:324
+msgid "Tarjeta y campos"
+msgstr "Card and fields"
+
+#: includes/admin/page.php:324
+msgid "Los textos se aclaran u oscurecen solos según el color de la tarjeta."
+msgstr "Texts get lighter or darker automatically to suit the card color."
+
+#: includes/admin/page.php:326
+msgid "Fondo de la tarjeta"
+msgstr "Card background"
+
+#: includes/admin/page.php:326
+msgid "En Pantalla Completa no hay tarjeta; en Glassmorphism se ve translúcido."
+msgstr "Full Screen has no card; in Glassmorphism it looks translucent."
+
+#: includes/admin/page.php:327
+msgid "Fondo de los campos"
+msgstr "Field background"
+
+#: includes/admin/page.php:328
+msgid "Borde de los campos"
+msgstr "Field border"
+
+#: includes/admin/page.php:329
+msgid "Texto de los campos"
+msgstr "Field text"
+
+#: includes/admin/page.php:333
+msgid "Tipografía y modo oscuro"
+msgstr "Font and dark mode"
+
+#: includes/admin/page.php:336
+msgid "Fuente"
+msgstr "Font"
+
+#: includes/admin/page.php:336
+msgid "Se descarga una vez y se sirve desde tu sitio: los visitantes no se conectan a Google (cumple RGPD)."
+msgstr "Downloaded once and served from your site: visitors never connect to Google (GDPR-friendly)."
+
+#: includes/admin/page.php:337
+msgid "Modo oscuro"
+msgstr "Dark mode"
+
+#: includes/admin/page.php:338
+msgid "Desactivado"
+msgstr "Off"
+
+#: includes/admin/page.php:339
+msgid "Automático (según el sistema del visitante)"
+msgstr "Automatic (follows the visitor's system)"
+
+#: includes/admin/page.php:340
+msgid "Siempre oscuro"
+msgstr "Always dark"
+
+#: includes/admin/page.php:341
+msgid "Oscurece el formulario y el pie; el fondo de la página no cambia. Si tu logo es oscuro, sube una versión clara en la pestaña Logo."
+msgstr "Darkens the form and the footer; the page background doesn't change. If your logo is dark, upload a light version in the Logo tab."
+
+#: includes/admin/page.php:347
+msgid "Pantalla de acceso"
+msgstr "Login screen"
+
+#: includes/admin/page.php:347
+msgid "Deja un campo vacío para usar el texto de WordPress."
+msgstr "Leave a field empty to use the WordPress text."
+
+#: includes/admin/page.php:349
+msgid "Etiqueta del usuario"
+msgstr "Username label"
+
+#: includes/admin/page.php:350
+msgid "Texto de ejemplo en el campo usuario"
+msgstr "Placeholder in the username field"
+
+#: includes/admin/page.php:350
+msgid "ej: nombre@empresa.com"
+msgstr "e.g. name@company.com"
+
+#: includes/admin/page.php:351
+msgid "Etiqueta de la contraseña"
+msgstr "Password label"
+
+#: includes/admin/page.php:352
+msgid "Texto de ejemplo en el campo contraseña"
+msgstr "Placeholder in the password field"
+
+#: includes/admin/page.php:353
+msgid "Texto de \"Recuérdame\""
+msgstr "\"Remember Me\" text"
+
+#: includes/admin/page.php:356
+msgid "Mensaje de bienvenida"
+msgstr "Welcome message"
+
+#: includes/admin/page.php:356
+msgid "ej: ¡Hola de nuevo! Ingresa con tu cuenta."
+msgstr "e.g. Welcome back! Log in with your account."
+
+#: includes/admin/page.php:356
+msgid "Aparece arriba del formulario. Admite HTML básico (negrita, enlaces)."
+msgstr "Shown above the form. Basic HTML allowed (bold, links)."
+
+#: includes/admin/page.php:360
+msgid "Recuperar contraseña y registro"
+msgstr "Lost password and registration"
+
+#: includes/admin/page.php:360
+msgid "El registro está cerrado en este sitio (Ajustes → Generales), así que sus textos no se ven por ahora."
+msgstr "Registration is closed on this site (Settings → General), so its texts are not shown for now."
+
+#: includes/admin/page.php:362
+msgid "Mensaje para recuperar la contraseña"
+msgstr "Lost password message"
+
+#: includes/admin/page.php:363
+msgid "Mensaje de la página de registro"
+msgstr "Registration page message"
+
+#: includes/admin/page.php:364
+msgid "Botón para recuperar la contraseña"
+msgstr "Lost password button"
+
+#: includes/admin/page.php:365
+msgid "Botón de registro"
+msgstr "Registration button"
+
+#: includes/admin/page.php:371
+msgid "Enlace \"¿Olvidaste tu contraseña?\""
+msgstr "\"Lost your password?\" link"
+
+#: includes/admin/page.php:372
+msgid "Enlace de registro"
+msgstr "Registration link"
+
+#: includes/admin/page.php:373
+msgid "Enlace para volver al sitio"
+msgstr "Back to site link"
+
+#: includes/admin/page.php:375
+msgid "Enlace de ayuda (opcional)"
+msgstr "Help link (optional)"
+
+#: includes/admin/page.php:375
+msgid "ej: ¿Necesitas ayuda? Escríbenos"
+msgstr "e.g. Need help? Contact us"
+
+#: includes/admin/page.php:376
+msgid "A dónde lleva el enlace de ayuda"
+msgstr "Where the help link goes"
+
+#: includes/admin/page.php:376
+msgid "https://… , un correo o tel:+57300…"
+msgstr "https://… , an email or tel:+1555…"
+
+#: includes/admin/page.php:376
+msgid "Una página, un correo o un teléfono. Aparece cuando llenas los dos campos."
+msgstr "A page, an email address or a phone number. It appears once both fields are filled in."
+
+#: includes/admin/page.php:378
+msgid "Ocultar \"¿Olvidaste tu contraseña?\""
+msgstr "Hide \"Lost your password?\""
+
+#: includes/admin/page.php:379
+msgid "Ocultar \"Ir al sitio\""
+msgstr "Hide \"Go to site\""
+
+#: includes/admin/page.php:380
+msgid "Ocultar enlace de privacidad"
+msgstr "Hide privacy link"
+
+#: includes/admin/page.php:381
+msgid "Ocultar \"Recuérdame\""
+msgstr "Hide \"Remember Me\""
+
+#: includes/admin/page.php:382
+msgid "Mostrar selector de idioma"
+msgstr "Show language switcher"
+
+#: includes/admin/page.php:382
+msgid "Solo aparece si el sitio tiene más de un idioma instalado."
+msgstr "Only shown if the site has more than one language installed."
+
+#: includes/admin/page.php:388
+msgid "A dónde va cada persona"
+msgstr "Where each person goes"
+
+#: includes/admin/page.php:388
+msgid "Escribe una ruta de tu sitio (\"/mi-cuenta/\") o una dirección completa. Vacío = lo normal de WordPress. Si alguien iba a una página concreta del escritorio, se respeta."
+msgstr "Enter a path on your site (\"/my-account/\") or a full address. Empty = the WordPress default. If someone was heading to a specific dashboard page, that is respected."
+
+#: includes/admin/page.php:390
+msgid "Resto de roles"
+msgstr "All other roles"
+
+#: includes/admin/page.php:391
+msgid "Redirección por rol"
+msgstr "Redirect by role"
+
+#: includes/admin/page.php:392
+msgid "Rol"
+msgstr "Role"
+
+#: includes/admin/page.php:392
+#: includes/admin/page.php:396
+msgid "Al entrar"
+msgstr "After login"
+
+#: includes/admin/page.php:392
+#: includes/admin/page.php:397
+msgid "Al salir"
+msgstr "After logout"
+
+#: includes/admin/page.php:396
+#: includes/admin/page.php:514
+msgid "Escritorio"
+msgstr "Desktop"
+
+#: includes/admin/page.php:397
+msgid "Página de acceso"
+msgstr "Login page"
+
+#: includes/admin/page.php:412
+msgid "\"Resto de roles\" no se aplica a los administradores, para que nadie se quede sin escritorio por error. Estas reglas valen para esta página de acceso, no para formularios de otros plugins (como \"Mi cuenta\" de WooCommerce)."
+msgstr "\"All other roles\" does not apply to administrators, so nobody loses access to the dashboard by mistake. These rules apply to this login page, not to other plugins' forms (such as WooCommerce's \"My account\")."
+
+#: includes/admin/page.php:415
+msgid "Errores al entrar"
+msgstr "Login errors"
+
+#: includes/admin/page.php:417
+msgid "No revelar qué usuarios existen"
+msgstr "Do not reveal which users exist"
+
+#: includes/admin/page.php:417
+msgid "Muestra el mismo error si el usuario no existe o la contraseña es incorrecta, y la misma respuesta al recuperar la contraseña. No cambia los mensajes de plugins de 2FA."
+msgstr "Shows the same error whether the user does not exist or the password is wrong, and the same reply when recovering a password. It does not change messages from 2FA plugins."
+
+#: includes/admin/page.php:419
+msgid "Texto del error"
+msgstr "Error text"
+
+#: includes/admin/page.php:419
+#: includes/login.php:239
+msgid "Usuario o contraseña incorrectos."
+msgstr "Incorrect username or password."
+
+#: includes/admin/page.php:421
+msgid "Sin sacudida al fallar"
+msgstr "No shake on failure"
+
+#: includes/admin/page.php:421
+msgid "Desactiva la animación de \"temblor\" cuando la contraseña es incorrecta."
+msgstr "Disables the \"shake\" animation when the password is wrong."
+
+#: includes/admin/page.php:422
+msgid "Sin foco automático"
+msgstr "No autofocus"
+
+#: includes/admin/page.php:422
+msgid "El cursor no salta solo al campo de usuario al cargar la página."
+msgstr "The cursor does not jump to the username field when the page loads."
+
+#: includes/admin/page.php:428
+msgid "Animación de entrada"
+msgstr "Entrance animation"
+
+#: includes/admin/page.php:430
+msgid "Activar transiciones suaves"
+msgstr "Enable smooth transitions"
+
+#: includes/admin/page.php:430
+msgid "El fondo aparece primero, luego el logo y después el formulario."
+msgstr "The background appears first, then the logo and then the form."
+
+#: includes/admin/page.php:438
+#: includes/admin/page.php:439
+msgid "CSS personalizado"
+msgstr "Custom CSS"
+
+#: includes/admin/page.php:438
+msgid "Se aplica al final, por encima del diseño elegido. Por seguridad se eliminan etiquetas HTML, @import y javascript:."
+msgstr "Applied last, on top of the chosen layout. For security, HTML tags, @import and javascript: are removed."
+
+#: includes/admin/page.php:445
+msgid "Exportar"
+msgstr "Export"
+
+#: includes/admin/page.php:445
+msgid "Incluye los ajustes guardados y las direcciones de las imágenes usadas."
+msgstr "Includes the saved settings and the URLs of the images used."
+
+#: includes/admin/page.php:447
+msgid "Descargar ajustes (.json)"
+msgstr "Download settings (.json)"
+
+#: includes/admin/page.php:450
+msgid "Importar"
+msgstr "Import"
+
+#: includes/admin/page.php:450
+msgid "Reemplaza los ajustes actuales. Las imágenes se buscan en tu biblioteca de medios por su dirección; si no existen, quedan vacías."
+msgstr "Replaces the current settings. Images are looked up in your media library by URL; if they don't exist, they are left empty."
+
+#: includes/admin/page.php:455
+msgid "Archivo de ajustes (.json)"
+msgstr "Settings file (.json)"
+
+#: includes/admin/page.php:457
+msgid "Importar ajustes"
+msgstr "Import settings"
+
+#: includes/admin/page.php:464
+msgid "Red de sitios"
+msgstr "Site network"
+
+#: includes/admin/page.php:464
+msgid "El login de todos los sitios de la red usa el diseño, los textos y las redirecciones de este sitio. Sus propios ajustes se conservan por si lo desactivas."
+msgstr "The login of every site in the network uses this site's design, texts and redirects. Their own settings are kept in case you turn this off."
+
+#: includes/admin/page.php:469
+msgid "Usar este diseño en toda la red"
+msgstr "Use this design across the network"
+
+#: includes/admin/page.php:470
+msgid "Guardar para la red"
+msgstr "Save for the network"
+
+#: includes/admin/page.php:476
+msgid "Restaurar por defecto"
+msgstr "Restore defaults"
+
+#: includes/admin/page.php:476
+msgid "Vuelve a los ajustes de fábrica. Tu logo y tus imágenes siguen en la biblioteca de medios, pero dejan de usarse. No se puede deshacer."
+msgstr "Goes back to the factory settings. Your logo and images stay in the media library but are no longer used. This can't be undone."
+
+#: includes/admin/page.php:480
+msgid "Restaurar por Defecto"
+msgstr "Restore Defaults"
+
+#: includes/admin/page.php:491
+msgid "Este sitio usa el diseño de la red"
+msgstr "This site uses the network design"
+
+#: includes/admin/page.php:491
+msgid "El login se configura en el sitio principal y se aplica a todos los sitios de la red."
+msgstr "The login is set up on the main site and applies to every site in the network."
+
+#: includes/admin/page.php:496
+msgid "Abrir los ajustes del sitio principal"
+msgstr "Open the main site's settings"
+
+#: includes/admin/page.php:499
+msgid "Si necesitas un cambio, pídeselo a quien administra la red."
+msgstr "If you need a change, ask whoever manages the network."
+
+#: includes/admin/page.php:509
+msgid "Recuperar contraseña"
+msgstr "Lost password"
+
+#: includes/admin/page.php:511
+msgid "Registro"
+msgstr "Registration"
+
+#: includes/admin/page.php:515
+msgid "Tableta"
+msgstr "Tablet"
+
+#: includes/admin/page.php:516
+msgid "Móvil"
+msgstr "Mobile"
+
+#: includes/admin/page.php:521
+msgid "Tamaño de pantalla"
+msgstr "Screen size"
+
+#: includes/admin/page.php:526
+msgid "Pantalla que se muestra"
+msgstr "Screen shown"
+
+#: includes/admin/page.php:532
+msgid "Cerrar vista previa"
+msgstr "Close preview"
+
+#: includes/admin/page.php:532
+msgid "Cerrar"
+msgstr "Close"
+
+#: includes/admin/page.php:534
+msgid "Vista previa del login"
+msgstr "Login preview"
+
+#: includes/admin/page.php:535
+msgid "Muestra el login real con los cambios sin guardar. Recuerda pulsar \"Guardar cambios\"."
+msgstr "Shows the real login with your unsaved changes. Remember to click \"Save changes\"."
+
+#. translators: %s: video service name (YouTube, Vimeo or video file)
+#: includes/admin/page.php:554
+#, php-format
+msgid "Detectado: %s. Se usará en lugar del video subido."
+msgstr "Detected: %s. It will be used instead of the uploaded video."
+
+#: includes/admin/page.php:556
+msgid "Enlace no reconocido. Usa un link de YouTube, Vimeo o un archivo .mp4/.webm."
+msgstr "Unrecognized link. Use a YouTube or Vimeo link, or an .mp4/.webm file."
+
+#: includes/admin/page.php:558
+msgid "YouTube, Vimeo o un archivo directo (.mp4, .webm). Tiene prioridad sobre el video subido."
+msgstr "YouTube, Vimeo or a direct file (.mp4, .webm). It takes priority over the uploaded video."
+
+#: includes/admin/page.php:562
+msgid "O un video externo (enlace)"
+msgstr "Or an external video (link)"
+
+#: includes/admin/page.php:581
+#: includes/admin/page.php:669
+msgid "Imágenes de la presentación"
+msgstr "Slideshow images"
+
+#: includes/admin/page.php:583
+msgid "Elegir imágenes"
+msgstr "Choose images"
+
+#: includes/admin/page.php:584
+msgid "Elige 2 o más imágenes. Se alternan con un fundido suave."
+msgstr "Choose 2 or more images. They alternate with a soft fade."
+
+#: includes/admin/page.php:595
+msgid "Tipo de degradado"
+msgstr "Gradient type"
+
+#: includes/admin/page.php:596
+msgid "Lineal"
+msgstr "Linear"
+
+#: includes/admin/page.php:597
+msgid "Radial"
+msgstr "Radial"
+
+#: includes/admin/page.php:599
+msgid "Dirección"
+msgstr "Direction"
+
+#: includes/admin/page.php:600
+msgid "Vertical (arriba → abajo)"
+msgstr "Vertical (top → bottom)"
+
+#: includes/admin/page.php:601
+msgid "Horizontal (izq → der)"
+msgstr "Horizontal (left → right)"
+
+#: includes/admin/page.php:602
+msgid "Diagonal ↗"
+msgstr "Diagonal ↗"
+
+#: includes/admin/page.php:603
+msgid "Diagonal ↙"
+msgstr "Diagonal ↙"
+
+#: includes/admin/page.php:605
+msgid "Color inicial"
+msgstr "Start color"
+
+#: includes/admin/page.php:606
+msgid "Color final"
+msgstr "End color"
+
+#: includes/admin/page.php:620
+msgid "Tipo de transición"
+msgstr "Transition type"
+
+#: includes/admin/page.php:621
+msgid "Aparición gradual (Fade)"
+msgstr "Fade in (Fade)"
+
+#: includes/admin/page.php:622
+msgid "Deslizar desde arriba"
+msgstr "Slide down from the top"
+
+#: includes/admin/page.php:623
+msgid "Zoom suave"
+msgstr "Soft zoom"
+
+#: includes/admin/page.php:624
+msgid "Quien pide menos movimiento en su sistema no ve animaciones."
+msgstr "People who ask for less motion on their system see no animations."
+
+#: includes/admin/page.php:626
+#: includes/admin/page.php:672
+msgid "Formulario"
+msgstr "Form"
+
+#: includes/admin/page.php:628
+msgid "Duración"
+msgstr "Duration"
+
+#: includes/admin/page.php:629
+msgid "Espera antes de empezar"
+msgstr "Delay before starting"
+
+#: includes/admin/page.php:635
+msgid "Secuencia de animación"
+msgstr "Animation sequence"
+
+#: includes/admin/page.php:636
+msgid "Fondo: inmediato"
+msgstr "Background: immediate"
+
+#: includes/admin/page.php:659
+msgid "Seleccionar imagen"
+msgstr "Select image"
+
+#: includes/admin/page.php:660
+msgid "Usar esta imagen"
+msgstr "Use this image"
+
+#: includes/admin/page.php:662
+msgid "Seleccionar video de fondo"
+msgstr "Select background video"
+
+#: includes/admin/page.php:663
+msgid "Usar este video"
+msgstr "Use this video"
+
+#: includes/admin/page.php:665
+msgid "Este video pesa mucho y puede tardar en verse. Si puedes, usa uno de menos de 10 MB."
+msgstr "This video is heavy and may take a while to appear. If you can, use one under 10 MB."
+
+#: includes/admin/page.php:668
+msgid "¿Estás seguro de que quieres restaurar todas las configuraciones por defecto? Esta acción no se puede deshacer."
+msgstr "Are you sure you want to restore all settings to their defaults? This cannot be undone."
+
+#: includes/admin/page.php:670
+msgid "Usar estas imágenes"
+msgstr "Use these images"
+
+#: includes/admin/page.php:673
+msgid "Actualizando…"
+msgstr "Updating…"
+
+#: includes/admin/page.php:674
+msgid "Actualizado"
+msgstr "Updated"
+
+#: includes/admin/page.php:675
+msgid "No se pudo actualizar"
+msgstr "Could not update"
+
+#. translators: %s: contrast ratio, e.g. 5.2
+#: includes/admin/page.php:678
+#, php-format
+msgid "Se lee bien (%s:1)"
+msgstr "Easy to read (%s:1)"
+
+#. translators: %s: contrast ratio, e.g. 2.9
+#: includes/admin/page.php:680
+#, php-format
+msgid "Se lee mal (%s:1, mínimo 4.5)"
+msgstr "Hard to read (%s:1, minimum 4.5)"
+
+#: includes/admin/page.php:681
+msgid "Corregir"
+msgstr "Fix"
+
+#: includes/admin/page.php:682
+msgid "Diseño aplicado. Revísalo en la vista previa y pulsa \"Guardar cambios\" para conservarlo."
+msgstr "Design applied. Check it in the preview and click \"Save changes\" to keep it."
+
+#: includes/admin/presets.php:27
+msgid "Corporativo"
+msgstr "Corporate"
+
+#: includes/admin/presets.php:28
+msgid "Dos columnas, azul sobrio, tipografía Inter."
+msgstr "Two columns, sober blue, Inter font."
+
+#: includes/admin/presets.php:34
+msgid "Medianoche"
+msgstr "Midnight"
+
+#: includes/admin/presets.php:35
+msgid "Caja compacta en modo oscuro con acentos violeta."
+msgstr "Compact box in dark mode with violet accents."
+
+#: includes/admin/presets.php:41
+msgid "Minimalista"
+msgstr "Minimalist"
+
+#: includes/admin/presets.php:42
+msgid "Fondo gris claro, todo en negro, sin distracciones."
+msgstr "Light gray background, all black, no distractions."
+
+#: includes/admin/presets.php:48
+msgid "Startup"
+msgstr "Startup"
+
+#: includes/admin/presets.php:49
+msgid "Efecto cristal sobre degradado vibrante, tipografía Poppins."
+msgstr "Glass effect over a vibrant gradient, Poppins font."
+
+#: includes/admin/presets.php:55
+msgid "Naturaleza"
+msgstr "Nature"
+
+#: includes/admin/presets.php:56
+msgid "Panel lateral 50/50 en verdes, tipografía Nunito."
+msgstr "50/50 side panel in greens, Nunito font."
+
+#: includes/admin/presets.php:62
+msgid "Atardecer"
+msgstr "Sunset"
+
+#: includes/admin/presets.php:63
+msgid "Pantalla dividida en naranjas y rosas, tipografía Montserrat."
+msgstr "Split screen in oranges and pinks, Montserrat font."
+
+#: includes/admin/tools.php:15
+#: includes/admin/tools.php:50
+#: includes/admin/tools.php:99
+#: includes/admin/tools.php:117
+msgid "No tienes permisos para hacer esto."
+msgstr "You do not have permission to do this."
+
+#: includes/admin/tools.php:135
+msgid "Ajustes restaurados a sus valores por defecto."
+msgstr "Settings restored to their default values."
+
+#: includes/admin/tools.php:138
+msgid "Ajuste de la red guardado."
+msgstr "Network setting saved."
+
+#: includes/admin/tools.php:142
+msgid "Ajustes importados correctamente."
+msgstr "Settings imported successfully."
+
+#: includes/admin/tools.php:143
+msgid "No se pudo leer el archivo. Sube un .json exportado desde Imagina Login (máximo 500 KB)."
+msgstr "The file could not be read. Upload a .json exported from Imagina Login (max 500 KB)."
+
+#: includes/admin/tools.php:144
+msgid "El archivo no es una exportación válida de Imagina Login."
+msgstr "The file is not a valid Imagina Login export."
+
+#: includes/admin/tools.php:154
+msgid "No se pudo descargar la fuente elegida; el login usará la tipografía del sistema hasta que se descargue."
+msgstr "The selected font could not be downloaded; the login will use the system font until it is downloaded."
+
+#: includes/background.php:172
+msgid "Archivo de video"
+msgstr "Video file"
+
+#: includes/fonts.php:17
+msgid "Del tema / sistema"
+msgstr "Theme / system"
+
 #. translators: %d: HTTP status code
-#: imagina-login.php:1020
+#: includes/fonts.php:68
 #, php-format
 msgid "Google Fonts respondió %d"
 msgstr "Google Fonts responded %d"
 
 #. translators: %s: font file name
-#: imagina-login.php:1038
+#: includes/fonts.php:86
 #, php-format
 msgid "No se pudo descargar %s"
 msgstr "Could not download %s"
 
-#: imagina-login.php:1046
+#: includes/fonts.php:94
 msgid "Google Fonts no devolvió archivos para esta fuente"
 msgstr "Google Fonts returned no files for this font"
 
-#: imagina-login.php:1232
-#: imagina-login.php:1989
-msgid "Usuario o contraseña incorrectos."
-msgstr "Incorrect username or password."
+#: includes/login.php:92
+msgid "Pausar el fondo en movimiento"
+msgstr "Pause the moving background"
 
-#: imagina-login.php:1241
+#: includes/login.php:93
+msgid "Reproducir el fondo en movimiento"
+msgstr "Play the moving background"
+
+#: includes/login.php:231
+msgid "Si existe una cuenta con esos datos, recibirás un correo con las instrucciones para cambiar la contraseña."
+msgstr "If an account with those details exists, you will receive an email with instructions to change the password."
+
+#: includes/login.php:248
 msgid "Error:"
 msgstr "Error:"
-
-#: imagina-login.php:1448
-msgid "Archivo de video"
-msgstr "Video file"
-
-#: imagina-login.php:1482
-msgid "Corporativo"
-msgstr "Corporate"
-
-#: imagina-login.php:1483
-msgid "Dos columnas, azul sobrio, tipografía Inter."
-msgstr "Two columns, sober blue, Inter font."
-
-#: imagina-login.php:1489
-msgid "Medianoche"
-msgstr "Midnight"
-
-#: imagina-login.php:1490
-msgid "Caja compacta en modo oscuro con acentos violeta."
-msgstr "Compact box in dark mode with violet accents."
-
-#: imagina-login.php:1496
-msgid "Minimalista"
-msgstr "Minimalist"
-
-#: imagina-login.php:1497
-msgid "Fondo gris claro, todo en negro, sin distracciones."
-msgstr "Light gray background, all black, no distractions."
-
-#: imagina-login.php:1503
-msgid "Startup"
-msgstr "Startup"
-
-#: imagina-login.php:1504
-msgid "Efecto cristal sobre degradado vibrante, tipografía Poppins."
-msgstr "Glass effect over a vibrant gradient, Poppins font."
-
-#: imagina-login.php:1510
-msgid "Naturaleza"
-msgstr "Nature"
-
-#: imagina-login.php:1511
-msgid "Panel lateral 50/50 en verdes, tipografía Nunito."
-msgstr "50/50 side panel in greens, Nunito font."
-
-#: imagina-login.php:1517
-msgid "Atardecer"
-msgstr "Sunset"
-
-#: imagina-login.php:1518
-msgid "Pantalla dividida en naranjas y rosas, tipografía Montserrat."
-msgstr "Split screen in oranges and pinks, Montserrat font."
-
-#: imagina-login.php:1531
-#: imagina-login.php:1572
-#: imagina-login.php:1621
-msgid "No tienes permisos para hacer esto."
-msgstr "You do not have permission to do this."
-
-#: imagina-login.php:1642
-msgid "Ajustes restaurados a sus valores por defecto."
-msgstr "Settings restored to their default values."
-
-#: imagina-login.php:1646
-msgid "Ajustes importados correctamente."
-msgstr "Settings imported successfully."
-
-#: imagina-login.php:1647
-msgid "No se pudo leer el archivo. Sube un .json exportado desde Imagina Login (máximo 500 KB)."
-msgstr "The file could not be read. Upload a .json exported from Imagina Login (max 500 KB)."
-
-#: imagina-login.php:1648
-msgid "El archivo no es una exportación válida de Imagina Login."
-msgstr "The file is not a valid Imagina Login export."
-
-#: imagina-login.php:1657
-msgid "No se pudo descargar la fuente elegida; el login usará la tipografía del sistema hasta que se descargue."
-msgstr "The selected font could not be downloaded; the login will use the system font until it is downloaded."
-
-#: imagina-login.php:1678
-msgid "Diseño del Login"
-msgstr "Login Design"
-
-#: imagina-login.php:1679
-msgid "Configuración del Fondo de la Página"
-msgstr "Page Background Settings"
-
-#: imagina-login.php:1680
-msgid "Configuración del Fondo del Logo"
-msgstr "Logo Background Settings"
-
-#: imagina-login.php:1681
-msgid "Colores del Formulario"
-msgstr "Form Colors"
-
-#: imagina-login.php:1682
-msgid "Transiciones y Animaciones"
-msgstr "Transitions and Animations"
-
-#: imagina-login.php:1792
-msgid "Personaliza tu página de login de WordPress"
-msgstr "Customize your WordPress login page"
-
-#: imagina-login.php:1798
-#: imagina-login.php:2036
-#: imagina-login.php:2038
-msgid "Vista previa en vivo"
-msgstr "Live preview"
-
-#: imagina-login.php:1802
-msgid "Ver Login"
-msgstr "View Login"
-
-#: imagina-login.php:1839
-msgid "Diseños rápidos"
-msgstr "Quick designs"
-
-#: imagina-login.php:1708
-msgid "Clásico Dos Columnas"
-msgstr "Classic Two Columns"
-
-#: imagina-login.php:1708
-msgid "Logo a la izquierda, formulario a la derecha. Ideal para empresas corporativas."
-msgstr "Logo on the left, form on the right. Ideal for corporate sites."
-
-#: imagina-login.php:1718
-msgid "Sidebar Izquierda"
-msgstr "Left Sidebar"
-
-#: imagina-login.php:1718
-msgid "Panel lateral izquierdo full height. Variante invertida del sidebar."
-msgstr "Full-height left side panel. Mirrored version of the sidebar."
-
-#: imagina-login.php:1724
-msgid "Sidebar 50/50 Derecha"
-msgstr "50/50 Right Sidebar"
-
-#: imagina-login.php:1724
-msgid "Diseño equilibrado 50/50 con sidebar derecho. Perfecto para balance visual."
-msgstr "Balanced 50/50 layout with a right sidebar. Great for visual balance."
-
-#: imagina-login.php:1722
-msgid "Sidebar 50/50 Izquierda"
-msgstr "50/50 Left Sidebar"
-
-#: imagina-login.php:1722
-msgid "Diseño equilibrado 50/50 con sidebar izquierdo. Balance con énfasis izquierdo."
-msgstr "Balanced 50/50 layout with a left sidebar. Balance with a left emphasis."
-
-#: imagina-login.php:1716
-msgid "Pantalla Dividida"
-msgstr "Split Screen"
-
-#: imagina-login.php:1716
-msgid "Split 60/40 con efecto visual impactante. Para agencias creativas."
-msgstr "60/40 split with a striking visual effect. For creative agencies."
-
-#: imagina-login.php:1714
-msgid "Pantalla Completa"
-msgstr "Full Screen"
-
-#: imagina-login.php:1714
-msgid "Login cubre toda la pantalla. Ideal para aplicaciones web y SaaS."
-msgstr "The login covers the whole screen. Ideal for web apps and SaaS."
-
-#: imagina-login.php:1712
-msgid "Glassmorphism"
-msgstr "Glassmorphism"
-
-#: imagina-login.php:1712
-msgid "Efecto cristal moderno sobre fondo. Para startups tech y apps premium."
-msgstr "Modern glass effect over the background. For tech startups and premium apps."
-
-#: imagina-login.php:1720
-msgid "Sidebar Derecha"
-msgstr "Right Sidebar"
-
-#: imagina-login.php:1720
-msgid "Panel lateral derecho full height. Perfecto para intranets y sistemas de gestión."
-msgstr "Full-height right side panel. Perfect for intranets and management systems."
-
-#: imagina-login.php:1710
-msgid "Centrado Compacto"
-msgstr "Compact Centered"
-
-#: imagina-login.php:1710
-msgid "Caja pequeña flotante sobre fondo. Ideal para sitios minimalistas."
-msgstr "Small floating box over the background. Ideal for minimalist sites."
-
-#: imagina-login.php:1856
-#: imagina-login.php:1902
-msgid "Color"
-msgstr "Color"
-
-#: imagina-login.php:1857
-#: imagina-login.php:1903
-msgid "Degradado"
-msgstr "Gradient"
-
-#: imagina-login.php:1858
-#: imagina-login.php:1904
-msgid "Imagen"
-msgstr "Image"
-
-#: imagina-login.php:1859
-msgid "Video"
-msgstr "Video"
-
-#: imagina-login.php:1860
-msgid "Presentación"
-msgstr "Slideshow"
-
-#: imagina-login.php:1870
-msgid "Imagen del logo"
-msgstr "Logo image"
-
-#: imagina-login.php:1873
-msgid "Usa el logo del tema"
-msgstr "Uses the theme logo"
-
-#: imagina-login.php:1873
-msgid "Si no subes uno, se usa el logo del tema o el icono del sitio."
-msgstr "If you don't upload one, the theme logo or the site icon is used."
-
-#: imagina-login.php:1874
-msgid "Logo para modo oscuro (opcional)"
-msgstr "Logo for dark mode (optional)"
-
-#: imagina-login.php:1874
-msgid "Usa el mismo logo"
-msgstr "Uses the same logo"
-
-#: imagina-login.php:1874
-msgid "Versión clara del logo para fondos oscuros. Solo se usa con el modo oscuro activo."
-msgstr "Light version of the logo for dark backgrounds. Only used when dark mode is active."
-
-#: imagina-login.php:1883
-msgid "Ancho del logo"
-msgstr "Logo width"
-
-#: imagina-login.php:1884
-msgid "Alto del logo"
-msgstr "Logo height"
-
-#: imagina-login.php:1885
-msgid "Espacio vertical del logo"
-msgstr "Logo vertical spacing"
-
-#: imagina-login.php:1894
-msgid "Línea entre el logo y el formulario."
-msgstr "Line between the logo and the form."
-
-#: imagina-login.php:1916
-msgid "Usar colores personalizados"
-msgstr "Use custom colors"
-
-#: imagina-login.php:1923
-msgid "Tipografía y modo oscuro"
-msgstr "Font and dark mode"
-
-#: imagina-login.php:1930
-msgid "Fuente"
-msgstr "Font"
-
-#: imagina-login.php:1930
-msgid "Se descarga una vez y se sirve desde tu sitio: los visitantes no se conectan a Google (cumple RGPD)."
-msgstr "Downloaded once and served from your site: visitors never connect to Google (GDPR-friendly)."
-
-#: imagina-login.php:1931
-msgid "Modo oscuro"
-msgstr "Dark mode"
-
-#: imagina-login.php:1932
-msgid "Desactivado"
-msgstr "Off"
-
-#: imagina-login.php:1933
-msgid "Automático (según el sistema del visitante)"
-msgstr "Automatic (follows the visitor's system)"
-
-#: imagina-login.php:1934
-msgid "Siempre oscuro"
-msgstr "Always dark"
-
-#: imagina-login.php:1945
-msgid "Etiqueta del usuario"
-msgstr "Username label"
-
-#: imagina-login.php:1947
-msgid "Etiqueta de la contraseña"
-msgstr "Password label"
-
-#: imagina-login.php:1949
-msgid "Texto de \"Recuérdame\""
-msgstr "\"Remember Me\" text"
-
-#: imagina-login.php:1950
-msgid "Texto del botón"
-msgstr "Button text"
-
-#: imagina-login.php:1946
-msgid "Texto de ejemplo en el campo usuario"
-msgstr "Placeholder in the username field"
-
-#: imagina-login.php:1946
-msgid "ej: nombre@empresa.com"
-msgstr "e.g. name@company.com"
-
-#: imagina-login.php:1948
-msgid "Texto de ejemplo en el campo contraseña"
-msgstr "Placeholder in the password field"
-
-#: imagina-login.php:1955
-msgid "Mensaje de bienvenida"
-msgstr "Welcome message"
-
-#: imagina-login.php:1956
-msgid "ej: ¡Hola de nuevo! Ingresa con tu cuenta."
-msgstr "e.g. Welcome back! Log in with your account."
-
-#: imagina-login.php:1956
-msgid "Aparece arriba del formulario. Admite HTML básico (negrita, enlaces)."
-msgstr "Shown above the form. Basic HTML allowed (bold, links)."
-
-#: imagina-login.php:1986
-msgid "Mensaje de error genérico"
-msgstr "Generic error message"
-
-#: imagina-login.php:1986
-msgid "Muestra el mismo error si el usuario no existe o la contraseña es incorrecta, para que nadie pueda adivinar qué usuarios existen. No afecta los mensajes de 2FA."
-msgstr "Shows the same error whether the username does not exist or the password is wrong, so nobody can guess which users exist. 2FA messages are not affected."
-
-#: imagina-login.php:1989
-msgid "Texto del error genérico"
-msgstr "Generic error text"
-
-#: imagina-login.php:1962
-msgid "Ocultar \"Recuérdame\""
-msgstr "Hide \"Remember Me\""
-
-#: imagina-login.php:1963
-msgid "Ocultar \"¿Olvidaste tu contraseña?\""
-msgstr "Hide \"Lost your password?\""
-
-#: imagina-login.php:1964
-msgid "Ocultar \"Ir al sitio\""
-msgstr "Hide \"Go to site\""
-
-#: imagina-login.php:1965
-msgid "Ocultar enlace de privacidad"
-msgstr "Hide privacy link"
-
-#: imagina-login.php:1966
-msgid "Mostrar selector de idioma"
-msgstr "Show language switcher"
-
-#: imagina-login.php:1966
-msgid "Solo aparece si el sitio tiene más de un idioma instalado."
-msgstr "Only shown if the site has more than one language installed."
-
-#: imagina-login.php:1996
-msgid "Sin sacudida al fallar"
-msgstr "No shake on failure"
-
-#: imagina-login.php:1996
-msgid "Desactiva la animación de \"temblor\" cuando la contraseña es incorrecta."
-msgstr "Disables the \"shake\" animation when the password is wrong."
-
-#: imagina-login.php:1997
-msgid "Sin foco automático"
-msgstr "No autofocus"
-
-#: imagina-login.php:1997
-msgid "El cursor no salta solo al campo de usuario al cargar la página."
-msgstr "The cursor does not jump to the username field when the page loads."
-
-#: imagina-login.php:1875
-msgid "Enlace del logo"
-msgstr "Logo link"
-
-#: imagina-login.php:1875
-msgid "A dónde lleva el clic en el logo. Vacío = página de inicio."
-msgstr "Where a click on the logo goes. Empty = home page."
-
-#: imagina-login.php:1975
-msgid "Activar transiciones suaves"
-msgstr "Enable smooth transitions"
-
-#: imagina-login.php:1697
-msgid "Avanzado"
-msgstr "Advanced"
-
-#: imagina-login.php:2002
-#: imagina-login.php:2003
-msgid "CSS personalizado"
-msgstr "Custom CSS"
-
-#: imagina-login.php:2002
-msgid "Se aplica al final, por encima del diseño elegido. Por seguridad se eliminan etiquetas HTML, @import y javascript:."
-msgstr "Applied last, on top of the chosen layout. For security, HTML tags, @import and javascript: are removed."
-
-#: imagina-login.php:2028
-msgid "Restaurar por Defecto"
-msgstr "Restore Defaults"
-
-#: imagina-login.php:1698
-msgid "Importar y exportar"
-msgstr "Import and export"
-
-#: imagina-login.php:2010
-msgid "Exportar"
-msgstr "Export"
-
-#: imagina-login.php:2011
-msgid "Descargar ajustes (.json)"
-msgstr "Download settings (.json)"
-
-#: imagina-login.php:2010
-msgid "Incluye los ajustes guardados y las direcciones de las imágenes usadas."
-msgstr "Includes the saved settings and the URLs of the images used."
-
-#: imagina-login.php:2014
-msgid "Importar"
-msgstr "Import"
-
-#: imagina-login.php:2020
-msgid "Importar ajustes"
-msgstr "Import settings"
-
-#: imagina-login.php:2014
-msgid "Reemplaza los ajustes actuales. Las imágenes se buscan en tu biblioteca de medios por su dirección; si no existen, quedan vacías."
-msgstr "Replaces the current settings. Images are looked up in your media library by URL; if they don't exist, they are left empty."
-
-#: imagina-login.php:2040
-msgid "Escritorio"
-msgstr "Desktop"
-
-#: imagina-login.php:2041
-msgid "Tableta"
-msgstr "Tablet"
-
-#: imagina-login.php:2042
-msgid "Móvil"
-msgstr "Mobile"
-
-#: imagina-login.php:2045
-msgid "Cerrar"
-msgstr "Close"
-
-#: imagina-login.php:2047
-msgid "Vista previa del login"
-msgstr "Login preview"
-
-#: imagina-login.php:2061
-msgid "Color de fondo de la página"
-msgstr "Page background color"
-
-#: imagina-login.php:2136
-msgid "Tipo de degradado"
-msgstr "Gradient type"
-
-#: imagina-login.php:2137
-msgid "Lineal"
-msgstr "Linear"
-
-#: imagina-login.php:2138
-msgid "Radial"
-msgstr "Radial"
-
-#: imagina-login.php:2140
-msgid "Dirección"
-msgstr "Direction"
-
-#: imagina-login.php:2141
-msgid "Vertical (arriba → abajo)"
-msgstr "Vertical (top → bottom)"
-
-#: imagina-login.php:2142
-msgid "Horizontal (izq → der)"
-msgstr "Horizontal (left → right)"
-
-#: imagina-login.php:2143
-msgid "Diagonal ↗"
-msgstr "Diagonal ↗"
-
-#: imagina-login.php:2144
-msgid "Diagonal ↙"
-msgstr "Diagonal ↙"
-
-#: imagina-login.php:2146
-msgid "Color inicial"
-msgstr "Start color"
-
-#: imagina-login.php:2147
-msgid "Color final"
-msgstr "End color"
-
-#: imagina-login.php:2379
-msgid "Cambiar Imagen"
-msgstr "Change Image"
-
-#: imagina-login.php:2380
-msgid "Subir Imagen"
-msgstr "Upload Image"
-
-#: imagina-login.php:2204
-#: imagina-login.php:2229
-msgid "Quitar"
-msgstr "Remove"
-
-#: imagina-login.php:2069
-#: imagina-login.php:2124
-#: imagina-login.php:2384
-msgid "No hay imagen seleccionada"
-msgstr "No image selected"
-
-#: imagina-login.php:2102
-#: imagina-login.php:2398
-msgid "Imágenes de la presentación"
-msgstr "Slideshow images"
-
-#: imagina-login.php:2104
-msgid "Elegir imágenes"
-msgstr "Choose images"
-
-#: imagina-login.php:2105
-msgid "Elige 2 o más imágenes. Se alternan con un fundido suave."
-msgstr "Choose 2 or more images. They alternate with a soft fade."
-
-#: imagina-login.php:2107
-msgid "Segundos por imagen"
-msgstr "Seconds per image"
-
-#: imagina-login.php:2107
-msgid "Si el visitante tiene activado \"reducir movimiento\" en su sistema, se queda en la primera imagen."
-msgstr "If the visitor has \"reduce motion\" enabled on their system, it stays on the first image."
-
-#: imagina-login.php:2227
-#: imagina-login.php:2387
-msgid "Cambiar Video"
-msgstr "Change Video"
-
-#: imagina-login.php:2227
-#: imagina-login.php:2388
-msgid "Subir Video"
-msgstr "Upload Video"
-
-#: imagina-login.php:2231
-msgid "Formatos: MP4, WebM, OGG | Tamaño máximo: 50MB"
-msgstr "Formats: MP4, WebM, OGG | Max size: 50MB"
-
-#: imagina-login.php:2394
-msgid "Tu navegador no soporta videos HTML5."
-msgstr "Your browser does not support HTML5 video."
-
-#: imagina-login.php:2216
-#: imagina-login.php:2392
-msgid "No hay video seleccionado"
-msgstr "No video selected"
-
-#. translators: %s: video service name (YouTube, Vimeo or video file)
-#: imagina-login.php:2077
-#, php-format
-msgid "Detectado: %s. Se usará en lugar del video subido."
-msgstr "Detected: %s. It will be used instead of the uploaded video."
-
-#: imagina-login.php:2079
-msgid "Enlace no reconocido. Usa un link de YouTube, Vimeo o un archivo .mp4/.webm."
-msgstr "Unrecognized link. Use a YouTube or Vimeo link, or an .mp4/.webm file."
-
-#: imagina-login.php:2081
-msgid "Pega un enlace de YouTube, Vimeo o un archivo directo (.mp4, .webm). Si lo llenas, tiene prioridad sobre el video subido."
-msgstr "Paste a YouTube or Vimeo link, or a direct file (.mp4, .webm). If filled in, it takes priority over the uploaded video."
-
-#: imagina-login.php:2090
-msgid "Los videos se reproducen automáticamente sin sonido. Recomendamos videos cortos (10-30 segundos) en loop."
-msgstr "Videos play automatically without sound. We recommend short videos (10-30 seconds) that loop."
-
-#: imagina-login.php:2116
-msgid "Color de fondo del logo"
-msgstr "Logo background color"
-
-#: imagina-login.php:2124
-msgid "Para el área del logo, recomendamos imágenes cuadradas (ej: 500×500px)"
-msgstr "For the logo area, we recommend square images (e.g. 500×500px)"
-
-#: imagina-login.php:2125
-msgid "Agrega una capa semitransparente sobre la imagen para que tu logo sea más visible. Usa \"transparent\" para quitar el overlay."
-msgstr "Adds a semi-transparent layer over the image so your logo stands out. Use \"transparent\" to remove the overlay."
-
-#: imagina-login.php:2202
-msgid "Cambiar"
-msgstr "Change"
-
-#: imagina-login.php:2202
-msgid "Subir"
-msgstr "Upload"
-
-#: imagina-login.php:2308
-msgid "Color de etiquetas"
-msgstr "Label color"
-
-#: imagina-login.php:2309
-msgid "Color del botón"
-msgstr "Button color"
-
-#: imagina-login.php:2310
-msgid "Color botón (hover)"
-msgstr "Button color (hover)"
-
-#: imagina-login.php:2311
-msgid "Color de enlaces"
-msgstr "Link color"
-
-#: imagina-login.php:2319
-msgid "Vista previa de colores"
-msgstr "Color preview"
-
-#: imagina-login.php:2321
-msgid "Etiqueta de ejemplo"
-msgstr "Sample label"
-
-#: imagina-login.php:2323
-msgid "Botón de ejemplo"
-msgstr "Sample button"
-
-#: imagina-login.php:2325
-msgid "Botón hover"
-msgstr "Hover button"
-
-#: imagina-login.php:2327
-msgid "Enlace de ejemplo"
-msgstr "Sample link"
-
-#: imagina-login.php:2336
-msgid "Tipo de transición"
-msgstr "Transition type"
-
-#: imagina-login.php:2337
-msgid "Aparición gradual (Fade)"
-msgstr "Fade in (Fade)"
-
-#: imagina-login.php:2338
-msgid "Deslizar desde arriba"
-msgstr "Slide down from the top"
-
-#: imagina-login.php:2339
-msgid "Zoom suave"
-msgstr "Soft zoom"
-
-#: imagina-login.php:1693
-#: imagina-login.php:1873
-#: imagina-login.php:2342
-#: imagina-login.php:2400
-msgid "Logo"
-msgstr "Logo"
-
-#: imagina-login.php:2344
-msgid "Velocidad"
-msgstr "Speed"
-
-#: imagina-login.php:2345
-msgid "Delay"
-msgstr "Delay"
-
-#: imagina-login.php:1695
-#: imagina-login.php:2342
-#: imagina-login.php:2401
-msgid "Formulario"
-msgstr "Form"
-
-#: imagina-login.php:2351
-msgid "Secuencia de animación"
-msgstr "Animation sequence"
-
-#: imagina-login.php:2352
-msgid "Fondo: inmediato"
-msgstr "Background: immediate"
-
-#: imagina-login.php:2374
-msgid "Cargando..."
-msgstr "Loading..."
-
-#: imagina-login.php:2375
-msgid "Subiendo..."
-msgstr "Uploading..."
-
-#: imagina-login.php:2376
-msgid "Seleccionar imagen"
-msgstr "Select image"
-
-#: imagina-login.php:2377
-msgid "Usar esta imagen"
-msgstr "Use this image"
-
-#: imagina-login.php:2069
-#: imagina-login.php:2378
-msgid "Imagen de fondo"
-msgstr "Background image"
-
-#: imagina-login.php:2381
-msgid "Imagen subida correctamente"
-msgstr "Image uploaded successfully"
-
-#: imagina-login.php:2382
-msgid "Imagen eliminada"
-msgstr "Image removed"
-
-#: imagina-login.php:2383
-msgid "¿Estás seguro de que quieres quitar esta imagen?"
-msgstr "Are you sure you want to remove this image?"
-
-#: imagina-login.php:2385
-msgid "Seleccionar video de fondo"
-msgstr "Select background video"
-
-#: imagina-login.php:2386
-msgid "Usar este video"
-msgstr "Use this video"
-
-#: imagina-login.php:2389
-msgid "Video subido correctamente"
-msgstr "Video uploaded successfully"
-
-#: imagina-login.php:2390
-msgid "Video eliminado"
-msgstr "Video removed"
-
-#: imagina-login.php:2391
-msgid "¿Estás seguro de que quieres quitar este video?"
-msgstr "Are you sure you want to remove this video?"
-
-#: imagina-login.php:2393
-msgid "El video es demasiado grande. Máximo permitido: 50MB"
-msgstr "The video is too large. Maximum allowed: 50MB"
-
-#: imagina-login.php:2395
-msgid "Tamaño"
-msgstr "Size"
-
-#: imagina-login.php:2396
-msgid "El video se reproducirá automáticamente sin sonido en el login"
-msgstr "The video will play automatically without sound on the login page"
-
-#: imagina-login.php:2397
-msgid "¿Estás seguro de que quieres restaurar todas las configuraciones por defecto? Esta acción no se puede deshacer."
-msgstr "Are you sure you want to restore all settings to their defaults? This cannot be undone."
-
-#: imagina-login.php:2399
-msgid "Usar estas imágenes"
-msgstr "Use these images"
-
-#: imagina-login.php:2402
-msgid "Actualizando…"
-msgstr "Updating…"
-
-#: imagina-login.php:2403
-msgid "Actualizado"
-msgstr "Updated"
-
-#: imagina-login.php:2404
-msgid "No se pudo actualizar"
-msgstr "Could not update"
-
-#: imagina-login.php:1691
-msgid "Diseño"
-msgstr "Design"
-
-#: imagina-login.php:1691
-msgid "Elige la plantilla del login o empieza con un diseño completo."
-msgstr "Choose the login template or start from a complete design."
-
-#: imagina-login.php:1692
-msgid "Fondo"
-msgstr "Background"
-
-#: imagina-login.php:1692
-msgid "Lo que se ve detrás del formulario: color, degradado, imagen, video o presentación."
-msgstr "What shows behind the form: color, gradient, image, video or slideshow."
-
-#: imagina-login.php:1693
-msgid "Tu logo, su tamaño y el área donde aparece."
-msgstr "Your logo, its size and the area where it appears."
-
-#: imagina-login.php:1694
-msgid "Colores y fuente"
-msgstr "Colors & font"
-
-#: imagina-login.php:1694
-msgid "Colores del formulario, tipografía y modo oscuro."
-msgstr "Form colors, typography and dark mode."
-
-#: imagina-login.php:1695
-msgid "Textos del formulario y qué enlaces se muestran."
-msgstr "Form texts and which links are shown."
-
-#: imagina-login.php:1696
-msgid "Animaciones"
-msgstr "Animations"
-
-#: imagina-login.php:1696
-msgid "Cómo aparecen el logo y el formulario al cargar la página."
-msgstr "How the logo and the form appear when the page loads."
-
-#: imagina-login.php:1697
-msgid "Seguridad, comportamiento y CSS propio."
-msgstr "Security, behavior and custom CSS."
-
-#: imagina-login.php:1698
-msgid "Copia tus ajustes a otro sitio, guarda una copia o vuelve a empezar."
-msgstr "Copy your settings to another site, keep a backup or start over."
-
-#: imagina-login.php:1795
-msgid "Cambios sin guardar"
-msgstr "Unsaved changes"
-
-#: imagina-login.php:1800
-msgid "Abre el login con los ajustes guardados en una pestaña nueva"
-msgstr "Opens the login with the saved settings in a new tab"
-
-#: imagina-login.php:1806
-msgid "Guardar cambios"
-msgstr "Save changes"
-
-#: imagina-login.php:1812
-msgid "Secciones de ajustes"
-msgstr "Settings sections"
-
-#: imagina-login.php:1826
-msgid "Plantilla"
-msgstr "Template"
-
-#: imagina-login.php:1826
-msgid "La estructura del login. Todas se adaptan a móviles."
-msgstr "The layout of the login. All of them adapt to mobile."
-
-#: imagina-login.php:1839
-msgid "Aplica plantilla, fondo, colores y tipografía de una vez; luego ajústalo a tu gusto. No cambia tu logo ni tus textos."
-msgstr "Applies template, background, colors and typography at once; then fine-tune it. It doesn't change your logo or your texts."
-
-#: imagina-login.php:1853
-#: imagina-login.php:1855
-msgid "Tipo de fondo"
-msgstr "Background type"
-
-#: imagina-login.php:1880
-msgid "Tamaño y espacio"
-msgstr "Size and spacing"
-
-#: imagina-login.php:1885
-msgid "Espacio arriba y abajo del logo. Auto = el de la plantilla."
-msgstr "Space above and below the logo. Auto = the template's."
-
-#: imagina-login.php:1885
-msgid "Auto"
-msgstr "Auto"
-
-#: imagina-login.php:1889
-msgid "Línea separadora"
-msgstr "Divider line"
-
-#: imagina-login.php:1892
-msgid "Color de la línea"
-msgstr "Line color"
-
-#: imagina-login.php:1899
-#: imagina-login.php:1901
-msgid "Fondo del área del logo"
-msgstr "Logo area background"
-
-#: imagina-login.php:1899
-msgid "Las plantillas Pantalla Completa y Glassmorphism no usan este fondo: allí el logo va sobre el fondo de la página."
-msgstr "The Full Screen and Glassmorphism templates don't use this background: there the logo sits on the page background."
-
-#: imagina-login.php:1914
-msgid "Colores del formulario"
-msgstr "Form colors"
-
-#: imagina-login.php:1916
-msgid "Si está apagado, el login usa los colores de la plantilla elegida."
-msgstr "When off, the login uses the colors of the chosen template."
-
-#: imagina-login.php:1935
-msgid "Oscurece el formulario y el pie; el fondo de la página no cambia. Si tu logo es oscuro, sube una versión clara en la pestaña Logo."
-msgstr "Darkens the form and the footer; the page background doesn't change. If your logo is dark, upload a light version in the Logo tab."
-
-#: imagina-login.php:1942
-msgid "Textos"
-msgstr "Texts"
-
-#: imagina-login.php:1942
-msgid "Déjalos vacíos para usar los textos de WordPress."
-msgstr "Leave them empty to use the WordPress texts."
-
-#: imagina-login.php:1956
-msgid "Mensaje"
-msgstr "Message"
-
-#: imagina-login.php:1959
-msgid "Enlaces y elementos visibles"
-msgstr "Links and visible elements"
-
-#: imagina-login.php:1973
-msgid "Animación de entrada"
-msgstr "Entrance animation"
-
-#: imagina-login.php:1975
-msgid "El fondo aparece primero, luego el logo y después el formulario."
-msgstr "The background appears first, then the logo and then the form."
-
-#: imagina-login.php:1984
-msgid "Seguridad"
-msgstr "Security"
-
-#: imagina-login.php:1993
-msgid "Comportamiento"
-msgstr "Behavior"
-
-#: imagina-login.php:2018
-msgid "Archivo de ajustes (.json)"
-msgstr "Settings file (.json)"
-
-#: imagina-login.php:2025
-msgid "Restaurar por defecto"
-msgstr "Restore defaults"
-
-#: imagina-login.php:2025
-msgid "Vuelve a los ajustes de fábrica. Tu logo y tus imágenes siguen en la biblioteca de medios, pero dejan de usarse. No se puede deshacer."
-msgstr "Goes back to the factory settings. Your logo and images stay in the media library but are no longer used. This can't be undone."
-
-#: imagina-login.php:2048
-msgid "Muestra el login real con los cambios sin guardar. Recuerda pulsar \"Guardar cambios\"."
-msgstr "Shows the real login with your unsaved changes. Remember to click \"Save changes\"."
-
-#: imagina-login.php:2069
-msgid "JPG, PNG o WebP. Para que se vea nítida, usa al menos 1920×1080 px."
-msgstr "JPG, PNG or WebP. For a sharp result, use at least 1920×1080 px."
-
-#: imagina-login.php:2073
-msgid "Video de tu biblioteca"
-msgstr "Video from your library"
-
-#: imagina-login.php:2085
-msgid "O un video externo (enlace)"
-msgstr "Or an external video (link)"
-
-#: imagina-login.php:2089
-msgid "Capa sobre el video"
-msgstr "Video overlay"
-
-#: imagina-login.php:2089
-msgid "Oscurece el video para que el formulario se lea mejor. Ej.: rgba(0,0,0,0.5) = negro al 50 %."
-msgstr "Darkens the video so the form is easier to read. E.g. rgba(0,0,0,0.5) = 50% black."
-
-#: imagina-login.php:2124
-msgid "Imagen de fondo del área"
-msgstr "Area background image"
-
-#: imagina-login.php:2125
-msgid "Capa sobre la imagen"
-msgstr "Image overlay"
-
-#: imagina-login.php:2406
-msgid "Diseño aplicado. Revísalo en la vista previa y pulsa \"Guardar cambios\" para conservarlo."
-msgstr "Design applied. Check it in the preview and click \"Save changes\" to keep it."

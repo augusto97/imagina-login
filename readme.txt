@@ -2,8 +2,8 @@
 Contributors: augusto97
 Tags: login, custom login, login page, login customizer, dark mode
 Requires at least: 6.1
-Tested up to: 7.1
-Stable tag: 2.5.0
+Tested up to: 7.2
+Stable tag: 2.6.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -31,14 +31,17 @@ Transforma por completo la aburrida página de inicio de sesión de WordPress (`
 * **🖼️ Fondos Personalizables:** Color, degradado, imagen, video (subido, YouTube, Vimeo o enlace .mp4) o una presentación de imágenes con fundido.
 * **🌙 Modo Oscuro:** Automático según el sistema del visitante o siempre activo, con logo alternativo para fondos oscuros.
 * **🔤 Tipografías:** 10 fuentes de Google alojadas en tu propio sitio (sin conexiones a Google, compatible con RGPD).
-* **✍️ Textos y Elementos:** Cambia etiquetas, botón, textos de ejemplo y mensaje de bienvenida; oculta "Recuérdame", "¿Olvidaste tu contraseña?" y otros enlaces.
-* **🔒 Seguridad:** Mensaje de error genérico que no revela qué usuarios existen. Compatible con plugins de 2FA (Two Factor, WP 2FA, Wordfence y otros).
-* **🎨 Sistema de Colores Completo:** Personaliza etiquetas, botones, enlaces y estados hover, o usa los colores de tu tema.
+* **✍️ Textos y Elementos:** Cambia los textos de acceso, recuperación de contraseña y registro; añade un enlace de ayuda; oculta "Recuérdame", "¿Olvidaste tu contraseña?" y otros enlaces.
+* **🚪 Redirección por Rol:** Decide a dónde va cada rol al entrar y al salir.
+* **📐 Forma del Formulario:** Ancho, esquinas, y colores de la tarjeta y los campos.
+* **🔒 Seguridad:** Errores que no revelan qué usuarios existen, al entrar y al recuperar la contraseña. Compatible con plugins de 2FA (Two Factor, Vigilante, WP 2FA, Wordfence y otros).
+* **🎨 Sistema de Colores Completo:** Personaliza etiquetas, botones, enlaces y estados hover, o usa los colores de tu tema. El panel avisa si un texto se lee mal y lo corrige con un clic.
 * **✨ Transiciones Animadas:** Fade, Slide Down o Zoom con velocidad y retraso independientes para logo y formulario.
 * **📦 Importar y Exportar:** Lleva tu diseño a otro sitio o guarda una copia de seguridad en JSON.
 * **🛠️ CSS Personalizado:** Para ajustes finos, con limpieza de seguridad.
 * **🌍 Traducible:** En español, con traducción al inglés incluida y plantilla .pot para otros idiomas.
-* **📱 100% Responsive y Accesible:** Funciona sin JavaScript, respeta "reducir movimiento" y muestra el foco al navegar con teclado.
+* **🏢 Redes de Sitios (Multisitio):** Usa el mismo diseño en toda la red o uno distinto en cada sitio.
+* **📱 Responsive y Accesible:** Funciona sin JavaScript, respeta "reducir movimiento", permite pausar los fondos en movimiento y muestra el foco al navegar con teclado.
 
 Dale a tus usuarios y clientes una bienvenida profesional desde el primer momento con "Imagina Login".
 
@@ -52,11 +55,11 @@ Dale a tus usuarios y clientes una bienvenida profesional desde el primer moment
 
 = ¿Dónde puedo configurar las imágenes de fondo? =
 
-Una vez activado el plugin, encontrarás un nuevo menú en el panel de administración de WordPress llamado "Imagina Login". Desde ahí podrás subir la imagen para el fondo de la página y para el fondo del logo.
+En **Ajustes > Imagina Login**. El fondo de la página está en la pestaña "Fondo" y el del área del logo en la pestaña "Logo".
 
 = ¿Qué logo se utiliza en el formulario? =
 
-El plugin busca de forma inteligente el logo configurado en `Apariencia > Personalizar > Identidad del sitio`. Si tienes un "logo" lo usará, si no, buscará el "icono del sitio". Si no encuentra ninguno, mostrará el nombre de tu sitio como texto.
+El que subas en la pestaña "Logo". Si no subes ninguno, usa el logo del tema; si no hay, el icono del sitio; y si tampoco hay, el nombre del sitio como texto.
 
 = ¿El plugin afectará la velocidad de mi sitio? =
 
@@ -64,17 +67,56 @@ No. Los estilos y scripts de este plugin solo se cargan en la página de `wp-log
 
 = ¿Es compatible con Multisite? =
 
-Sí, el plugin funciona correctamente en instalaciones de WordPress Multisite.
+Sí. Cada sitio puede tener su propio login, o puedes usar el del sitio principal en toda la red: actívalo en el sitio principal, en la pestaña "Importar y exportar".
+
+= ¿La redirección por rol funciona con WooCommerce? =
+
+Funciona al entrar por `wp-login.php`. El formulario de "Mi cuenta" de WooCommerce usa sus propias redirecciones.
+
+= Escribí un destino equivocado y no llego al escritorio =
+
+Entra directamente a `/wp-admin/`: la redirección solo actúa justo después de iniciar sesión.
 
 == Screenshots ==
 
-1.  El nuevo diseño de la página de login en acción, con fondo de página y fondo de logo personalizados.
-2.  El panel de opciones para subir la imagen de fondo de la página (`body.login`).
-3.  El panel de opciones para subir la imagen de fondo del área del logo (`div#login h1`).
-4.  Vista del formulario de login en un dispositivo móvil, demostrando su diseño responsive.
-5.  Ejemplo del selector de contraseña visible/oculto.
+1.  La página de login con fondo, logo y colores propios.
+2.  Panel de ajustes: plantillas y diseños rápidos.
+3.  Vista previa en vivo dentro del panel.
+4.  El login en un móvil.
+5.  Redirección por rol.
 
 == Changelog ==
+
+= 2.6.0 =
+**Nuevo**
+* Redirección por rol al entrar y al salir (pestaña Acceso). Si la persona iba a una página concreta, se respeta.
+* Forma del formulario: ancho, esquinas de la tarjeta, los campos y el botón, y colores de la tarjeta y los campos.
+* Textos de las pantallas de recuperar contraseña y registro, de los enlaces del pie, y un enlace de ayuda (página, correo o teléfono).
+* Aviso cuando un color se lee mal, con botón "Corregir".
+* Capa de color sobre la imagen de fondo o la presentación, e imagen de espera para los videos.
+* Botón para pausar los fondos en movimiento.
+* Multisitio: usar el diseño del sitio principal en toda la red.
+* La vista previa también muestra las pantallas de recuperar contraseña y registro, y se cierra con Escape.
+
+**Corregido**
+* El CSS personalizado perdía las barras (`\2192`) y las consultas con `<` al guardar. Si tu CSS ya se había dañado, vuelve a pegarlo una vez.
+* En pantallas bajas (móviles pequeños o en horizontal), las plantillas de barra lateral no dejaban llegar al botón ni a los enlaces.
+* El error genérico no cubría la recuperación de contraseña, que seguía revelando qué usuarios existen.
+* Con políticas de seguridad estrictas (CSP), el formulario podía no aparecer.
+* El alto elegido para el logo se recortaba en algunas plantillas.
+* Textos con poco contraste en varias plantillas y en el paso de 2FA de otros plugins.
+* Los sitios en inglés británico, francés y otros idiomas mostraban el plugin en español: ahora usan la traducción al inglés.
+* En idiomas de derecha a izquierda, el icono de la contraseña tapaba el texto.
+
+**Rendimiento**
+* Una sola consulta a la base de datos en lugar de unas 60.
+* Un solo archivo de estilos, menos de la mitad de grande.
+* Imágenes de fondo del tamaño de cada pantalla. La presentación descarga cada imagen justo antes de mostrarla.
+
+**Cambios que quizá notes**
+* El azul por defecto es algo más oscuro, para que se lea mejor. Si elegiste tus propios colores, no cambian.
+* Los mensajes de error aparecen encima del formulario.
+* El código está repartido en módulos y tiene pruebas automáticas.
 
 = 2.5.0 =
 * 🎨 **NUEVO:** Panel de ajustes rediseñado. Los ajustes se reparten en 8 pestañas (Diseño, Fondo, Logo, Colores y fuente, Formulario, Animaciones, Avanzado, e Importar y exportar) en lugar de una sola página larga.
@@ -245,6 +287,9 @@ Sí, el plugin funciona correctamente en instalaciones de WordPress Multisite.
 * Diseño responsive
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Más rápido, con redirección por rol y más opciones de estilo. Corrige el CSS personalizado que se dañaba al guardar: si el tuyo ya se había dañado, vuelve a pegarlo.
 
 = 2.3.0 =
 ¡Actualización mayor! Ahora incluye 8 diseños profesionales incluyendo Full Screen, Glassmorphism, Sidebar y Boxed. Totalmente compatible con versiones anteriores.

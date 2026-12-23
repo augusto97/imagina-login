@@ -1,364 +1,377 @@
 /* Imagina Login — comportamiento del panel de ajustes */
-function ilT(key) { return (window.ilAdmin && ilAdmin.i18n && ilAdmin.i18n[key]) || key; }
-    // JavaScript para el panel moderno
-document.addEventListener('DOMContentLoaded', function() {
-    // Plantillas: resalta la tarjeta elegida (con clic o con el teclado)
-    const templateCards = document.querySelectorAll('.imagina-template-card');
-    document.querySelectorAll('input[name="il_login_template"]').forEach(radio => {
-        radio.addEventListener('change', function() {
-            templateCards.forEach(c => c.classList.toggle('active', c.contains(this) && this.checked));
-        });
-    });
-
-    // Manejar cambios en los radio buttons
-    const radioButtons = document.querySelectorAll('input[type="radio"][name^="il_"]');
-    radioButtons.forEach(radio => {
-        radio.addEventListener('change', function() {
-            updateOptionsDisplay();
-            updateColorValues();
-            updateGradientPreviews();
-        });
-    });
-
-    // Manejar cambios en color inputs
-    const colorInputs = document.querySelectorAll('.imagina-color-input');
-    colorInputs.forEach(input => {
-        input.addEventListener('input', function() {
-            updateColorValues();
-            updateGradientPreviews();
-        });
-    });
-
-    // Manejar cambios en selects de gradiente
-    const gradientSelects = document.querySelectorAll('select[name*="gradient"]');
-    gradientSelects.forEach(select => {
-        select.addEventListener('change', updateGradientPreviews);
-    });
-
-    // Función para mostrar/ocultar opciones
-    function updateOptionsDisplay() {
-        const bodyType = document.querySelector('input[name="il_body_bg_type"]:checked')?.value;
-        const logoType = document.querySelector('input[name="il_logo_bg_type"]:checked')?.value;
-        
-        // Actualizar paneles del body
-        document.querySelectorAll('.imagina-option-panel[data-target="body"]').forEach(panel => {
-            panel.classList.remove('active');
-            if (panel.dataset.type === bodyType) {
-                panel.classList.add('active');
-            }
-        });
-
-        // Actualizar paneles del logo
-        document.querySelectorAll('.imagina-option-panel[data-target="logo"]').forEach(panel => {
-            panel.classList.remove('active');
-            if (panel.dataset.type === logoType) {
-                panel.classList.add('active');
-            }
-        });
-    }
-
-    // Función para actualizar valores de color mostrados
-    function updateColorValues() {
-        colorInputs.forEach(input => {
-            const valueSpan = input.parentNode.querySelector('.imagina-color-value');
-            if (valueSpan) {
-                valueSpan.textContent = input.value.toUpperCase();
-            }
-        });
-    }
-
-    // Función CORREGIDA para actualizar previews de gradientes
-    function updateGradientPreviews() {
-        // Preview del body
-        const bodyType = document.querySelector('select[name="il_body_gradient_type"]')?.value;
-        const bodyDirection = document.querySelector('select[name="il_body_gradient_direction"]')?.value;
-        const bodyColor1 = document.querySelector('input[name="il_body_gradient_color1"]')?.value;
-        const bodyColor2 = document.querySelector('input[name="il_body_gradient_color2"]')?.value;
-        
-        if (bodyType && bodyDirection && bodyColor1 && bodyColor2) {
-            const bodyGradientCSS = generateGradientCSS(bodyType, bodyDirection, bodyColor1, bodyColor2);
-            const bodyPreview = document.querySelector('.imagina-option-panel[data-type="gradient"][data-target="body"] .imagina-gradient-preview');
-            if (bodyPreview) {
-                bodyPreview.style.background = bodyGradientCSS;
-            }
-        }
-        
-        // Preview del logo
-        const logoType = document.querySelector('select[name="il_logo_gradient_type"]')?.value;
-        const logoDirection = document.querySelector('select[name="il_logo_gradient_direction"]')?.value;
-        const logoColor1 = document.querySelector('input[name="il_logo_gradient_color1"]')?.value;
-        const logoColor2 = document.querySelector('input[name="il_logo_gradient_color2"]')?.value;
-        
-        if (logoType && logoDirection && logoColor1 && logoColor2) {
-            const logoGradientCSS = generateGradientCSS(logoType, logoDirection, logoColor1, logoColor2);
-            const logoPreview = document.querySelector('.imagina-option-panel[data-type="gradient"][data-target="logo"] .imagina-gradient-preview');
-            if (logoPreview) {
-                logoPreview.style.background = logoGradientCSS;
-            }
-        }
-    }
-
-    // Función CORREGIDA para generar CSS de gradiente
-    function generateGradientCSS(type, direction, color1, color2) {
-        const directionMap = {
-            'vertical': 'to bottom',
-            'horizontal': 'to right',
-            'diagonal1': '45deg',
-            'diagonal2': '-45deg'
-        };
-        
-        if (type === 'radial') {
-            return `radial-gradient(circle, ${color1}, ${color2})`;
-        } else {
-            const cssDirection = directionMap[direction] || 'to bottom';
-            return `linear-gradient(${cssDirection}, ${color1}, ${color2})`;
-        }
-    }
-
-    // Inicializar
-    updateOptionsDisplay();
-    updateColorValues();
-    updateGradientPreviews();
-    
-    // Sliders: muestran su valor con la unidad de data-unit ("s" o "px").
-    // Antes todos mostraban "s", también los del logo ("200s").
-    document.querySelectorAll('.imagina-slider').forEach(slider => {
-        const valueDisplay = slider.parentNode.querySelector('.imagina-slider-value');
-        if (!valueDisplay) return;
-        const render = () => {
-            const zero = slider.dataset.zeroLabel;
-            valueDisplay.textContent = (zero && Number(slider.value) === 0) ? zero : slider.value + (slider.dataset.unit || 's');
-        };
-        slider.addEventListener('input', render);
-    });
-});
-
-function toggleBorderColor(checkbox) {
-    const colorInput = checkbox.closest('.imagina-control-group').querySelector('input[name="il_logo_area_border_color"]');
-    if (!checkbox.checked) {
-        colorInput.value = '';
-        colorInput.type = 'hidden';
-    } else {
-        colorInput.type = 'color';
-        if (!colorInput.value || colorInput.value === '') colorInput.value = '#e3e8ee';
-    }
-    colorInput.dispatchEvent(new Event('change', { bubbles: true }));
-}
-
-function confirmReset() {
-    if (confirm(ilT('confirmReset'))) {
-        // URL sin escapar para HTML (wp_nonce_url convierte & en &amp; y rompe la URL en JS)
-        window.location.href = ilAdmin.resetUrl;
-    }
-}
-
-// Presentación de fondo: elegir varias imágenes de la biblioteca
 jQuery(function ($) {
-    $(document).on('click', '.il-slides-button', function (e) {
-        e.preventDefault();
+    'use strict';
+
+    var $form = $('#il-settings-form');
+    if (!$form.length) { return; }
+
+    function t(key) { return (ilAdmin.i18n && ilAdmin.i18n[key]) || key; }
+    function field(name) { return $form.find('[name="' + name + '"]'); }
+    function value(name) {
+        var $f = field(name);
+        if ($f.is('[type="radio"]')) { return $f.filter(':checked').val(); }
+        if ($f.is('[type="checkbox"]')) { return $f.prop('checked'); }
+        return $f.val();
+    }
+    /** Cambiar un valor como si lo hiciera el usuario (avisa a la vista previa y a "sin guardar") */
+    function setValue(name, newValue) {
+        var $f = field(name);
+        if (!$f.length) { return; }
+        if ($f.is('[type="radio"]')) {
+            $f = $f.filter('[value="' + newValue + '"]').prop('checked', true);
+        } else if ($f.is('[type="checkbox"]')) {
+            $f.prop('checked', !!newValue);
+        } else {
+            $f.val(newValue);
+        }
+        if ($f.length) {
+            $f[0].dispatchEvent(new Event('input', { bubbles: true }));
+            $f[0].dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    }
+
+    // ===== Lo que se ve según lo elegido =====
+    function refreshVisibility() {
+        $('.imagina-template-card').each(function () {
+            $(this).toggleClass('active', $(this).find('input').prop('checked'));
+        });
+        ['body', 'logo'].forEach(function (target) {
+            var type = value('il_' + target + '_bg_type');
+            $('.imagina-option-panel[data-target="' + target + '"]').each(function () {
+                $(this).toggleClass('active', this.dataset.type.split(' ').indexOf(type) !== -1);
+            });
+        });
+        var overPhoto = isOverlay() && ['image', 'slideshow', 'video'].indexOf(value('il_body_bg_type')) !== -1;
+        $('.il-overlay-hint').prop('hidden', !overPhoto);
+    }
+    function isOverlay() { return ilAdmin.overlayTemplates.indexOf(value('il_login_template')) !== -1; }
+
+    $(document).on('change', '[data-il-reveal]', function () {
+        $(this.dataset.ilReveal).prop('hidden', !this.checked);
+    });
+
+    // ===== Sliders =====
+    $(document).on('input change', '.imagina-slider', function () {
+        var atMin = this.dataset.minLabel && Number(this.value) <= Number(this.min);
+        $(this).siblings('.imagina-slider-value').text(atMin ? this.dataset.minLabel : this.value + (this.dataset.unit || ''));
+    });
+
+    // ===== Colores =====
+    $(document).on('input change', '.imagina-color-picker input[name]', function () {
+        $(this).closest('.imagina-color-picker').find('.imagina-color-value').text(this.value.toUpperCase());
+    });
+    // Colores opcionales: el campo oculto guarda el valor (vacío = el de la plantilla)
+    $(document).on('input', '[data-il-color-for]', function () { setValue(this.dataset.ilColorFor, this.value); });
+    $(document).on('click', '[data-il-color-clear]', function () {
+        setValue(this.dataset.ilColorClear, '');
+        $(this).closest('.il-optional-color').find('[data-il-color-for]').trigger('focus');
+    });
+    $(document).on('change', '.il-optional-color input[type="hidden"]', function () {
+        var $box = $(this).closest('.il-optional-color');
+        if (this.value) { $box.find('[data-il-color-for]').val(this.value); }
+        $box.find('.imagina-color-value').text(this.value ? this.value.toUpperCase() : t('auto'));
+        $box.find('[data-il-color-clear]').prop('hidden', !this.value);
+    });
+    // Capa sobre la imagen o el video: color + opacidad → rgba()
+    $(document).on('input', '.il-overlay input[type="color"], .il-overlay input[type="range"]', function () {
+        var $box = $(this).closest('.il-overlay');
+        var $color = $box.find('input[type="color"]');
+        var $range = $box.find('input[type="range"]');
+        if (this.type === 'color' && Number($range.val()) === 0) { $range.val(40).trigger('change'); }
+        var rgb = toRgb($color.val());
+        var alpha = Number($range.val()) / 100;
+        setValue($box.find('input[type="hidden"]').attr('name'), alpha ? 'rgba(' + rgb.join(', ') + ', ' + alpha + ')' : 'transparent');
+    });
+
+    // ===== Degradados =====
+    function refreshGradients() {
+        var angles = { vertical: 'to bottom', horizontal: 'to right', diagonal1: '45deg', diagonal2: '-45deg' };
+        $('[data-il-gradient]').each(function () {
+            var p = this.dataset.ilGradient;
+            var stops = value(p + 'color1') + ', ' + value(p + 'color2');
+            this.style.background = value(p + 'type') === 'radial'
+                ? 'radial-gradient(circle, ' + stops + ')'
+                : 'linear-gradient(' + (angles[value(p + 'direction')] || 'to bottom') + ', ' + stops + ')';
+            // Un degradado radial no tiene dirección
+            field(p + 'direction').prop('disabled', false).closest('.il-field').toggle(value(p + 'type') !== 'radial');
+        });
+    }
+
+    // ===== Contraste: ¿se lee bien? (WCAG: 4,5:1 para texto normal) =====
+    function toRgb(hex) {
+        return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); });
+    }
+    function luminance(hex) {
+        var c = toRgb(hex).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+    function contrast(a, b) {
+        a = luminance(a); b = luminance(b);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    }
+    /** Oscurecer o aclarar $color lo justo para que se lea sobre (o debajo de) $against */
+    function readable(color, against) {
+        var target = contrast('#000000', against) > contrast('#ffffff', against) ? 0 : 255;
+        var rgb = toRgb(color);
+        for (var i = 0; i <= 50; i++) {
+            var hex = '#' + rgb.map(function (c) { return ('0' + Math.round(c + (target - c) * i / 50).toString(16)).slice(-2); }).join('');
+            if (contrast(hex, against) >= 4.5) { return hex; }
+        }
+        return target ? '#ffffff' : '#000000';
+    }
+    /** Con qué color se compara cada uno, o null si en este diseño no aplica */
+    function against(name) {
+        if (name === 'il_button_color' || name === 'il_button_hover_color') { return value('il_button_text_color'); }
+        if (name === 'il_field_text_color') { return value(name) ? (value('il_field_bg_color') || '#ffffff') : null; }
+        if (isOverlay()) { return null; } // Etiquetas y enlaces se ajustan solos al fondo
+        return value('il_card_color') || (name === 'il_link_color' ? '#f8f9fa' : '#ffffff');
+    }
+    function refreshContrast() {
+        $('[data-il-contrast]').each(function () {
+            var name = this.dataset.ilContrast;
+            var other = against(name);
+            var $box = $(this).empty();
+            if (!other) { return; }
+            var ratio = contrast(value(name), other);
+            var ok = ratio >= 4.5;
+            $box.toggleClass('is-low', !ok).append(
+                $('<span>').text((ok ? '✓ ' : '⚠ ') + t(ok ? 'contrastOk' : 'contrastLow').replace('%s', (Math.floor(ratio * 10) / 10).toFixed(1)))
+            );
+            if (!ok) {
+                $('<button type="button" class="il-link-btn">').text(t('contrastFix')).on('click', function () {
+                    setValue(name, readable(value(name), other));
+                }).appendTo($box);
+            }
+        });
+    }
+
+    // ===== Secuencia de animación =====
+    function refreshSequence() {
+        ['logo', 'form'].forEach(function (part) {
+            var delay = parseFloat(value('il_' + part + '_transition_delay')) || 0;
+            var duration = parseFloat(value('il_' + part + '_transition_duration')) || 0;
+            $('[data-il-seq="' + part + '"]').text(t(part) + ': ' + delay.toFixed(2) + 's → ' + (delay + duration).toFixed(2) + 's');
+        });
+    }
+
+    // ===== Imágenes y videos =====
+    $(document).on('click', '.il-media-pick', function () {
+        var $box = $(this).closest('.imagina-media-uploader');
+        var kind = this.dataset.kind;
+        var frame = wp.media({
+            title: t(kind === 'video' ? 'selectVideo' : 'selectImage'),
+            button: { text: t(kind === 'video' ? 'useVideo' : 'useImage') },
+            multiple: false,
+            library: { type: kind }
+        });
+        frame.on('select', function () {
+            var file = frame.state().get('selection').first().toJSON();
+            var $preview = $box.find('.imagina-media-preview').empty();
+            if (kind === 'video') {
+                $preview.append($('<video controls muted preload="metadata">').attr('src', file.url));
+                var heavy = file.filesizeInBytes > 15 * 1024 * 1024;
+                $('<p class="imagina-help">').text(file.filename + ' · ' + (file.filesizeHumanReadable || '') + (heavy ? '. ' + t('videoHeavy') : ''))
+                    .toggleClass('il-status-error', heavy).appendTo($preview);
+            } else {
+                $preview.append($('<img alt="">').attr('src', (file.sizes && file.sizes.medium ? file.sizes.medium : file).url));
+            }
+            $box.find('.il-media-action').text(t('change'));
+            $box.find('.il-media-remove').show();
+            setValue($box.find('input[type="hidden"]').attr('name'), file.id);
+        });
+        frame.open();
+    });
+    // Quitar no pide confirmación: no borra el archivo y nada cambia hasta guardar
+    $(document).on('click', '.il-media-remove', function () {
+        var $box = $(this).closest('.imagina-media-uploader');
+        var video = $box.find('.il-media-pick').data('kind') === 'video';
+        $box.find('.imagina-media-preview').html(
+            '<div class="imagina-media-empty"><span class="dashicons dashicons-' + (video ? 'video-alt3' : 'format-image') + '" aria-hidden="true"></span><p></p></div>'
+        ).find('p').text(t(video ? 'noVideo' : 'noImage'));
+        $box.find('.il-media-action').text(t('upload'));
+        $(this).hide();
+        setValue($box.find('input[type="hidden"]').attr('name'), '');
+        $box.find('.il-media-pick').trigger('focus');
+    });
+    $(document).on('click', '.il-slides-button', function () {
         var $group = $(this).closest('.imagina-control-group');
-        var $input = $group.find('input[name="il_body_slides"]');
-        var frame = wp.media({ title: ilT('slidesTitle'), button: { text: ilT('slidesButton') }, multiple: 'add', library: { type: 'image' } });
+        var frame = wp.media({ title: t('slidesTitle'), button: { text: t('slidesButton') }, multiple: 'add', library: { type: 'image' } });
         frame.on('open', function () {
             var selection = frame.state().get('selection');
-            ($input.val() || '').split(',').filter(Boolean).forEach(function (id) {
-                var attachment = wp.media.attachment(id); attachment.fetch(); selection.add(attachment);
+            (value('il_body_slides') || '').split(',').filter(Boolean).forEach(function (id) {
+                var attachment = wp.media.attachment(id);
+                attachment.fetch();
+                selection.add(attachment);
             });
         });
         frame.on('select', function () {
             var items = frame.state().get('selection').toJSON();
-            $input.val(items.map(function (a) { return a.id; }).join(',')).trigger('change');
-            $group.find('.il-slides-preview').html(items.map(function (a) {
-                var url = a.sizes && a.sizes.thumbnail ? a.sizes.thumbnail.url : a.url;
-                return '<img src="' + url + '" alt="">';
-            }).join(''));
+            $group.find('.il-slides-preview').empty().append(items.map(function (item) {
+                return $('<img alt="">').attr('src', (item.sizes && item.sizes.thumbnail ? item.sizes.thumbnail : item).url);
+            }));
+            setValue('il_body_slides', items.map(function (item) { return item.id; }).join(','));
         });
         frame.open();
     });
-});
 
-// "Secuencia de animación": muestra cuándo empieza y termina cada parte según los sliders
-jQuery(function ($) {
-    function seq(part, label) {
-        var delay = parseFloat($('[name="il_' + part + '_transition_delay"]').val()) || 0;
-        var duration = parseFloat($('[name="il_' + part + '_transition_duration"]').val()) || 0;
-        $('[data-il-seq="' + part + '"]').text(label + ': ' + delay.toFixed(2) + 's → ' + (delay + duration).toFixed(2) + 's');
-    }
-    function update() { seq('logo', ilT('logo')); seq('form', ilT('form')); }
-    $(document).on('input change', '[name$="_transition_delay"], [name$="_transition_duration"]', update);
-    update();
-});
-
-// ===== Vista previa en vivo =====
-// Envía los ajustes del formulario (sin guardar) y recarga el login real dentro del panel.
-jQuery(function ($) {
-    var $drawer = $('#il-preview-drawer'), $iframe = $drawer.find('iframe'), $stage = $drawer.find('.il-preview-stage');
-    var $form = $('form.imagina-form'), $status = $drawer.find('.il-preview-status');
-    var devices = { desktop: [1280, 800], tablet: [820, 1100], mobile: [390, 844] };
-    var device = 'desktop', timer = null, pending = null;
-    if (!$drawer.length) return;
-
-    function fit() {
-        var size = devices[device], w = $stage.width(), h = $stage.height();
-        var scale = Math.min(w / size[0], h / size[1], 1);
-        $iframe.css({ width: size[0], height: size[1], transform: 'scale(' + scale + ')' });
-    }
-
-    function collect() {
-        var settings = {};
-        $.each($form.serializeArray(), function (_, field) {
-            if (field.name.indexOf('il_') === 0) settings[field.name] = field.value;
-        });
-        return settings;
-    }
-
-    function refresh() {
-        if ($drawer.prop('hidden')) return;
-        if (pending) pending.abort();
-        $status.text(ilT('updating'));
-        pending = $.post(ajaxurl, { action: 'il_preview_store', _ajax_nonce: ilAdmin.previewNonce, settings: collect() })
-            .done(function (res) {
-                if (res && res.success) { $iframe.attr('src', res.data.url); }
-                else { $status.text(ilT('updateFailed')); }
-            })
-            .fail(function (xhr) { if (xhr.statusText !== 'abort') $status.text(ilT('updateFailed')); });
-    }
-    $iframe.on('load', function () { $status.text(ilT('updated')); });
-
-    function schedule() { clearTimeout(timer); timer = setTimeout(refresh, 600); }
-
-    $('#il-live-preview-toggle').on('click', function () {
-        var open = $drawer.prop('hidden');
-        $drawer.prop('hidden', !open);
-        $(this).attr('aria-pressed', open ? 'true' : 'false');
-        $('body').toggleClass('il-preview-open', open);
-        if (open) { fit(); refresh(); }
-    });
-    $drawer.on('click', '.il-preview-close', function () {
-        $drawer.prop('hidden', true); $('body').removeClass('il-preview-open');
-        $('#il-live-preview-toggle').attr('aria-pressed', 'false');
-    });
-    $drawer.on('click', '[data-device]', function () {
-        device = $(this).data('device');
-        $drawer.find('[data-device]').removeClass('is-active'); $(this).addClass('is-active');
-        fit();
-    });
-    $(window).on('resize', fit);
-    $form.on('input change', ':input', schedule);
-});
-
-// ===== Diseños rápidos =====
-// Rellena el formulario con los valores del diseño (no guarda): el usuario lo ve en la vista previa y decide.
-jQuery(function ($) {
-    function setField(name, value) {
-        var $fields = $('form.imagina-form [name="' + name + '"]');
-        if (!$fields.length) return;
-        var el = $fields[0];
-        if (el.type === 'radio') {
-            var radio = $fields.filter('[value="' + value + '"]')[0];
-            if (!radio) return;
-            var card = radio.closest('.imagina-template-card');
-            if (card) { card.click(); return; } // la tarjeta marca, resalta y dispara "change"
-            radio.checked = true;
-            radio.dispatchEvent(new Event('change', { bubbles: true }));
-        } else if (el.type === 'checkbox') {
-            el.checked = !!value;
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-        } else {
-            $(el).val(value);
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-    }
-
+    // ===== Diseños rápidos: rellenan el formulario; el usuario lo ve y decide si guarda =====
     $(document).on('click', '.il-preset', function () {
-        var settings = (ilAdmin.presets || {})[$(this).data('preset')];
-        if (!settings) return;
-        Object.keys(settings).forEach(function (name) { setField(name, settings[name]); });
-        $('.il-preset').removeClass('is-active'); $(this).addClass('is-active');
-        $('.il-preset-notice').text(ilAdmin.presetApplied);
+        var settings = ilAdmin.presets[this.dataset.preset];
+        if (!settings) { return; }
+        Object.keys(settings).forEach(function (name) { setValue(name, settings[name]); });
+        $('.il-preset').removeClass('is-active');
+        $(this).addClass('is-active');
+        $('.il-preset-notice').text(t('presetApplied'));
     });
-});
 
-// "Vista previa de colores": sigue a los selectores de color en tiempo real
-jQuery(function ($) {
-    function paint() {
-        $('[data-il-sample]').each(function () {
-            var parts = $(this).data('ilSample').split(':');
-            var value = $('[name="' + parts[0] + '"]').val();
-            if (value) this.style[parts[1]] = value;
-        });
-    }
-    $(document).on('input change', '[name="il_label_color"], [name="il_button_color"], [name="il_button_hover_color"], [name="il_link_color"]', paint);
-});
+    $('.imagina-reset-btn').on('click', function () {
+        if (window.confirm(t('confirmReset'))) {
+            saving = true;
+            window.location.href = ilAdmin.resetUrl;
+        }
+    });
 
-// ===== Pestañas =====
-// La pestaña activa viaja en la URL (il_tab) y en el "referer" del formulario,
-// así al guardar se vuelve a la misma pestaña.
-jQuery(function ($) {
+    // ===== Pestañas =====
+    // La pestaña activa viaja en la URL (il_tab) y en el "referer" del formulario:
+    // al guardar se vuelve a la misma pestaña.
     var $tabs = $('.il-nav [role="tab"]');
-    if (!$tabs.length) return;
-
-    function show(id, focus) {
+    function showTab(id, focus) {
         var $tab = $tabs.filter('[data-tab="' + id + '"]');
-        if (!$tab.length) return;
         $tabs.attr({ 'aria-selected': 'false', tabindex: '-1' });
         $tab.attr({ 'aria-selected': 'true', tabindex: '0' });
         $('.il-panel').each(function () { this.hidden = this.dataset.tab !== id; });
-        if (focus) $tab.trigger('focus');
-        try {
-            var url = new URL(window.location.href);
-            ['settings-updated', 'il_reset', 'il_import'].forEach(function (k) { url.searchParams.delete(k); });
-            url.searchParams.set('il_tab', id);
-            window.history.replaceState(null, '', url);
-            $('#il-settings-form input[name="_wp_http_referer"]').val(url.pathname + url.search);
-        } catch (e) {}
-        // Al cambiar de pestaña, volver arriba si el contenido quedó fuera de vista
+        if (focus) { $tab.trigger('focus'); }
+        var nav = $tab.parent()[0];
+        if (nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = $tab[0].offsetLeft - nav.offsetLeft - 40; }
+
+        var url = new URL(window.location.href);
+        ['settings-updated', 'il_reset', 'il_import', 'il_network'].forEach(function (k) { url.searchParams.delete(k); });
+        url.searchParams.set('il_tab', id);
+        window.history.replaceState(null, '', url);
+        $form.find('input[name="_wp_http_referer"]').val(url.pathname + url.search);
+
         var top = $('.il-layout').offset().top - 100;
-        if (window.scrollY > top) window.scrollTo({ top: Math.max(top, 0) });
+        if (window.scrollY > top) { window.scrollTo({ top: Math.max(top, 0) }); }
     }
-
-    $tabs.on('click', function () { show(this.dataset.tab, false); });
+    $tabs.on('click', function () { showTab(this.dataset.tab, false); });
     $tabs.on('keydown', function (e) {
-        var keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-        var i = $tabs.index(this), n = $tabs.length, next = null;
-        if (keys[e.key]) next = (i + keys[e.key] + n) % n;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = n - 1;
-        if (next === null) return;
+        var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        var i = $tabs.index(this);
+        var next = step ? (i + step + $tabs.length) % $tabs.length : (e.key === 'Home' ? 0 : (e.key === 'End' ? $tabs.length - 1 : null));
+        if (next === null) { return; }
         e.preventDefault();
-        show($tabs[next].dataset.tab, true);
+        showTab($tabs[next].dataset.tab, true);
     });
-    show($tabs.filter('[aria-selected="true"]').data('tab') || $tabs.first().data('tab'), false);
-});
 
-// ===== Opciones que dependen de un interruptor =====
-jQuery(function ($) {
-    $(document).on('change', '[data-il-reveal]', function () {
-        $(this.dataset.ilReveal).prop('hidden', !this.checked);
+    // ===== Vista previa: el login real con los ajustes sin guardar =====
+    var $drawer = $('#il-preview-drawer');
+    var $iframe = $drawer.find('iframe');
+    var $stage = $drawer.find('.il-preview-stage');
+    var $toggle = $('#il-live-preview-toggle');
+    var devices = { desktop: [1280, 800], tablet: [820, 1100], mobile: [390, 844] };
+    var device = 'desktop';
+    var timer = null;
+    var request = null;
+    var previewUrl = '';
+
+    function fitPreview() {
+        var size = devices[device];
+        var scale = Math.min($stage.width() / size[0], $stage.height() / size[1], 1);
+        $iframe.css({ width: size[0], height: size[1], transform: 'scale(' + scale + ')' });
+    }
+    function loadPreview() {
+        if (!previewUrl) { return; }
+        var url = new URL(previewUrl);
+        var screen = $drawer.find('.il-preview-screen').val();
+        if (screen !== 'login') { url.searchParams.set('action', screen); }
+        $iframe.attr('src', url.toString());
+    }
+    function refreshPreview() {
+        if ($drawer.prop('hidden')) { return; }
+        if (request) { request.abort(); }
+        $drawer.find('.il-preview-status').text(t('updating'));
+        var settings = {};
+        $form.serializeArray().forEach(function (f) {
+            // Las redirecciones (nombres con "[") no se ven en la vista previa
+            if (f.name.indexOf('il_') === 0 && f.name.indexOf('[') === -1) { settings[f.name] = f.value; }
+        });
+        request = $.post(window.ajaxurl, { action: 'il_preview_store', _ajax_nonce: ilAdmin.previewNonce, settings: settings })
+            .done(function (res) {
+                if (!res || !res.success) { $drawer.find('.il-preview-status').text(t('updateFailed')); return; }
+                previewUrl = res.data.url;
+                loadPreview();
+            })
+            .fail(function (xhr) {
+                if (xhr.statusText !== 'abort') { $drawer.find('.il-preview-status').text(t('updateFailed')); }
+            });
+    }
+    function togglePreview(open) {
+        $drawer.prop('hidden', !open);
+        $toggle.attr('aria-pressed', String(open));
+        $('body').toggleClass('il-preview-open', open);
+        if (open) {
+            fitPreview();
+            refreshPreview();
+            $drawer.trigger('focus');
+        } else {
+            $toggle.trigger('focus');
+        }
+    }
+    $iframe.on('load', function () {
+        if (!this.src) { return; }
+        $drawer.find('.il-preview-status').text(t('updated'));
+        // Con el foco dentro del login de muestra, las teclas no llegan a esta página
+        $(this.contentDocument).on('keydown', closeOnEscape);
     });
-});
+    $toggle.on('click', function () { togglePreview($drawer.prop('hidden')); });
+    $drawer.on('click', '.il-preview-close', function () { togglePreview(false); });
+    function closeOnEscape(e) {
+        // Salvo que haya una ventana de medios abierta encima
+        if (e.key === 'Escape' && !$drawer.prop('hidden') && !$('.media-modal:visible').length) { togglePreview(false); }
+    }
+    $(document).on('keydown', closeOnEscape);
+    $drawer.on('click', '[data-device]', function () {
+        device = this.dataset.device;
+        $drawer.find('[data-device]').attr('aria-pressed', 'false');
+        $(this).attr('aria-pressed', 'true');
+        fitPreview();
+    });
+    $drawer.on('change', '.il-preview-screen', loadPreview);
+    $(window).on('resize', fitPreview);
 
-// ===== Aviso de cambios sin guardar =====
-jQuery(function ($) {
-    var $form = $('#il-settings-form');
-    if (!$form.length) return;
-    // Solo cuentan los ajustes del plugin (el "referer" cambia al cambiar de pestaña)
-    function state() {
+    // ===== Cambios sin guardar =====
+    function formState() {
+        // Solo cuentan los ajustes del plugin (el "referer" cambia al cambiar de pestaña)
         return $.param($form.serializeArray().filter(function (f) { return f.name.indexOf('il_') === 0; }));
     }
-    var initial = state(), saving = false;
-    function check() {
-        $('.imagina-login-admin').toggleClass('is-dirty', state() !== initial);
+    var savedState = formState();
+    var saving = false;
+
+    function refreshAll() {
+        refreshVisibility();
+        refreshGradients();
+        refreshContrast();
+        refreshSequence();
     }
-    $form.on('input change', check);
-    // Los selectores de medios cambian campos ocultos: revisar también tras cada clic
-    $(document).on('click', '.imagina-login-admin', function () { setTimeout(check, 0); });
+    var frameRequest = null;
+    $form.on('input change', function () {
+        // Un diseño rápido cambia muchos campos a la vez: se repinta una sola vez
+        cancelAnimationFrame(frameRequest);
+        frameRequest = requestAnimationFrame(function () {
+            refreshAll();
+            $('.imagina-login-admin').toggleClass('is-dirty', formState() !== savedState);
+        });
+        clearTimeout(timer);
+        timer = setTimeout(refreshPreview, 600);
+    });
     $form.on('submit', function () { saving = true; });
     $(window).on('beforeunload', function (e) {
-        if (saving || state() === initial) return;
+        if (saving || formState() === savedState) { return; }
         e.preventDefault();
         e.returnValue = '';
         return '';
     });
+
+    refreshAll();
+    showTab($tabs.filter('[aria-selected="true"]').data('tab'), false);
 });

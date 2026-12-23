@@ -1,0 +1,52 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  wordpress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '7.4', wp: '6.1' }
+          - { php: '8.4', wp: 'latest' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, gd
+          tools: wp-cli
+          coverage: none
+      - name: Revisar la sintaxis
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /dev/null
+          for file in js/*.js tests/*.js; do node --check "$file"; done
+      - name: Instalar WordPress
+        run: |
+          sudo systemctl start mysql
+          wp core download --path=/tmp/wp --version=${{ matrix.wp }}
+          cd /tmp/wp
+          wp config create --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp db create
+          wp core install --url=http://localhost:8080 --title=Pruebas --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email
+          mkdir -p wp-content/plugins/imagina-login
+          cp -r "$GITHUB_WORKSPACE"/. wp-content/plugins/imagina-login/
+          wp plugin activate imagina-login
+      - name: Pruebas de funciones
+        run: wp eval-file wp-content/plugins/imagina-login/tests/run.php --path=/tmp/wp
+      - name: Pruebas en el navegador
+        run: |
+          (cd /tmp/wp && PHP_CLI_SERVER_WORKERS=4 wp server --host=localhost --port=8080 > /tmp/server.log 2>&1 &)
+          mkdir /tmp/e2e && cp tests/e2e.js /tmp/e2e/ && cd /tmp/e2e
+          npm init -y > /dev/null && npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          node e2e.js
