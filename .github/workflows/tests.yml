@@ -42,7 +42,7 @@ jobs:
           cp -r "$GITHUB_WORKSPACE"/. wp-content/plugins/imagina-login/
           wp plugin activate imagina-login
       - name: Pruebas de funciones
-        run: wp eval-file wp-content/plugins/imagina-login/tests/run.php --path=/tmp/wp
+        run: wp eval-file tests/run.php --path=/tmp/wp
       - name: Pruebas en el navegador
         run: |
           (cd /tmp/wp && PHP_CLI_SERVER_WORKERS=4 wp server --host=localhost --port=8080 > /tmp/server.log 2>&1 &)
