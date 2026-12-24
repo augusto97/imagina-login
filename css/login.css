@@ -1,0 +1,1125 @@
+/*
+ * Imagina Login — estilos de la página de acceso.
+ *
+ * 1. Variables   2. Compatibilidad   3. Página y fondo   4. Tarjeta   5. Formulario
+ * 6. Mensajes    7. Pie              8. Otras pantallas  9. Diseños  10. Animaciones
+ *
+ * Los diseños y los ajustes del panel solo cambian variables (--il-*): cada regla está una sola vez.
+ */
+
+/* ===== 1. Variables (valores de "Clásico dos columnas") ===== */
+body.login {
+    --il-card-bg: #fff;
+    --il-card-width: 800px;
+    --il-card-radius: 12px;
+    --il-card-border: 0 solid transparent;
+    --il-card-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    --il-card-min: 400px;
+    --il-logo-min: 350px;
+    --il-logo-pad: 0;
+    --il-logo-line: 0 solid transparent;
+    --il-form-pad: 40px 30px;
+    --il-form-max: none;
+    --il-msg-pad: 16px 30px;
+    --il-foot-pad: 15px 30px;
+
+    --il-text: #5f6368;
+    --il-muted: #5c636a;
+    --il-label: var(--primary-color, #007ab8);
+    --il-line: #e9ecef;
+    --il-footer-bg: #f8f9fa;
+    --il-footer-line: #e9ecef;
+
+    --il-field-bg: #fff;
+    --il-field-text: #333;
+    --il-field-border: #e9ecef;
+    --il-field-radius: 8px;
+    --il-field-shadow: 0 0 transparent;
+    --il-button-radius: 8px;
+    --il-button-text: #fff;
+    --il-button-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    --il-info-bg: #e0f2fe;
+    --il-info-text: #0c4a6e;
+    --il-error-bg: #f8d7da;
+    --il-error-text: #721c24;
+
+    /* Foco: anillo de color con un borde del color contrario, visible sobre cualquier fondo */
+    --il-focus: var(--primary-color, #007ab8);
+    --il-focus-halo: #fff;
+}
+
+/* ===== 2. Compatibilidad con otros plugins (2FA, seguridad, membresías) =====
+ * El plugin quita las hojas de estilo del login de WordPress (login.css, forms.css). Los plugins
+ * de 2FA usan estas clases para esconder su campo de código hasta validar la contraseña. */
+.screen-reader-text,
+.screen-reader-text span {
+    border: 0;
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute !important;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+/* Textos ocultos de WordPress: con la barra a la derecha quedaban 1px fuera de la pantalla */
+body.login > .screen-reader-text,
+body.login > .a11y-speak-region {
+    top: 0;
+    left: 0;
+}
+
+.hidden,
+.wp-core-ui .button.hidden,
+.no-js .hide-if-no-js,
+.js .hide-if-js,
+.pw-weak,
+#pass1-text,
+.show-password #pass1 {
+    display: none;
+}
+
+/* Usuario, correo y contraseña se escriben de izquierda a derecha también en árabe o hebreo */
+.login .ltr {
+    direction: ltr;
+}
+
+/* ===== 3. Página y fondo ===== */
+body.login {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 20px;
+    color: var(--il-text);
+    background-color: var(--il-page-color, #009bde);
+    font-family: var(--wp--preset--font-family--base, var(--wp--preset--font-family--primary, var(--fallback-font, sans-serif)));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fondo en una capa fija: no se mueve ni se estira al desplazar la página */
+body.login::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background: var(--background-fallback, transparent);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Capa de color sobre la imagen, la presentación o el video */
+body.login::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--video-overlay, transparent);
+}
+
+body.login #login-background-video,
+#il-slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+}
+body.login #login-background-video {
+    opacity: 0;
+    transition: opacity var(--transition-duration, 0.5s) ease-in-out;
+}
+body.login #login-background-video.loaded {
+    opacity: 1;
+}
+body.login #login-background-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* YouTube / Vimeo: iframe 16:9 escalado para cubrir toda la pantalla */
+body.login #login-background-video iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-width: 177.78vh;
+    min-height: 100vh;
+    transform: translate(-50%, -50%);
+    border: 0;
+    pointer-events: none;
+}
+#il-slideshow .il-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.4s ease-in-out;
+}
+#il-slideshow .il-slide.is-active {
+    opacity: 1;
+}
+
+/* Botón para pausar el fondo en movimiento */
+.il-bg-toggle {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(15, 17, 21, 0.6);
+    color: #fff;
+    cursor: pointer;
+}
+.il-bg-toggle:hover {
+    background: rgba(15, 17, 21, 0.85);
+}
+.il-bg-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+.il-bg-toggle .il-icon-play,
+.il-bg-toggle.is-paused .il-icon-pause {
+    display: none;
+}
+.il-bg-toggle.is-paused .il-icon-play {
+    display: block;
+}
+body.login.il-sidebar:not(.il-side-left) .il-bg-toggle {
+    right: auto;
+    left: 16px;
+}
+
+/* ===== 4. Tarjeta =====
+ * Diseños de una columna: los elementos van en el orden de la página (logo, mensajes,
+ * formulario, enlaces). Los de dos columnas se definen en la sección 9. */
+body.login div#login {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: min(90vw, var(--il-card-width));
+    max-width: var(--il-card-width);
+    min-height: var(--il-card-min);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--il-card-bg);
+    border: var(--il-card-border);
+    border-radius: var(--il-card-radius);
+    box-shadow: var(--il-card-shadow);
+}
+
+/* Nada puede ensanchar la tarjeta (un texto largo o el selector de idioma en móvil) */
+body.login div#login > * {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.login div#login > h1 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--il-logo-min);
+    margin: 0;
+    padding: var(--il-logo-pad);
+    background: var(--logo-background-fallback, #f9f9f9);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: var(--il-logo-line);
+}
+body.login div#login > h1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--logo-overlay, transparent);
+}
+body.login div#login > h1 a {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--il-logo-width, 200px);
+    height: var(--il-logo-height, 80px);
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    color: transparent;
+    font-size: 16px;
+    text-decoration: none;
+    text-indent: -9999px;
+    background-image: var(--logo-url);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* ===== 5. Formulario ===== */
+body.login div#login > form {
+    position: relative;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: var(--il-form-max);
+    margin: 0 auto;
+    padding: var(--il-form-pad);
+    color: inherit;
+}
+
+body.login div#login form p {
+    position: relative;
+    margin: 15px 0;
+}
+
+.login label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--il-label);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+/* Pasos que añaden otros plugins (código de 2FA…): suelen fijar textos oscuros, ilegibles
+   sobre una tarjeta oscura o sobre el fondo de la página */
+.login form p > label,
+.login form [class*="resend"] a {
+    color: var(--il-label);
+}
+.login form [class*="resend"] a { text-decoration: underline; }
+
+body.login div#login form .input,
+body.login div#login form input[type="text"],
+body.login div#login form input[type="email"],
+body.login div#login form input[type="password"] {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border: 2px solid var(--il-field-border);
+    border-radius: var(--il-field-radius);
+    background: var(--il-field-bg);
+    box-shadow: var(--il-field-shadow);
+    color: var(--il-field-text);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body.login div#login form .input::placeholder,
+body.login div#login form input[type="text"]::placeholder,
+body.login div#login form input[type="password"]::placeholder {
+    color: var(--il-field-text);
+    opacity: 0.68;
+}
+body.login div#login form .input:focus,
+body.login div#login form input[type="text"]:focus,
+body.login div#login form input[type="email"]:focus,
+body.login div#login form input[type="password"]:focus {
+    border-color: var(--il-field-focus, var(--il-focus));
+    outline: 2px solid transparent; /* visible en el modo de alto contraste de Windows */
+    box-shadow: 0 0 0 3px var(--il-focus-soft, rgba(0, 122, 184, 0.25));
+}
+
+/* Mostrar / ocultar contraseña */
+.login .wp-pwd {
+    position: relative;
+    display: block;
+}
+body.login div#login form input[type="password"],
+body.login div#login form .password-input {
+    padding-right: 52px;
+}
+.login .wp-hide-pw {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    /* Alto fijo (= alto del campo): en "restablecer contraseña" el contenedor también
+       incluye el medidor de seguridad y el icono quedaba descentrado */
+    height: 48px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--il-field-radius);
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+}
+.login .wp-hide-pw:hover,
+.login .wp-hide-pw:focus {
+    background-color: rgba(127, 127, 127, 0.15);
+}
+.login .wp-hide-pw span {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    font-size: 0;
+    line-height: 0;
+    /* El icono toma el color del texto del campo */
+    background-color: var(--il-field-text);
+    opacity: 0.75;
+    -webkit-mask: var(--svg-eye-visible) center / contain no-repeat;
+    mask: var(--svg-eye-visible) center / contain no-repeat;
+}
+.login .wp-hide-pw span.dashicons-hidden {
+    -webkit-mask-image: var(--svg-eye-hidden);
+    mask-image: var(--svg-eye-hidden);
+}
+.login .wp-hide-pw span::before {
+    content: none;
+}
+
+/* Aviso de Bloq Mayús: WordPress lo muestra cuando está activo */
+body.login .wp-pwd .caps-warning {
+    display: none;
+    position: relative;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 1px solid #f0c33c;
+    border-radius: 6px;
+    background: #fcf9e8;
+    color: #1d2327;
+    font-size: 13px;
+}
+body.login .wp-pwd .caps-icon {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    margin-inline-end: 5px;
+    vertical-align: middle;
+}
+body.login .wp-pwd .caps-warning-text {
+    vertical-align: middle;
+}
+
+/* Recuérdame */
+body.login div#login form p.forgetmenot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 25px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+body.login div#login form .forgetmenot label {
+    display: inline;
+    margin: 0;
+    color: var(--il-label);
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.4;
+    cursor: pointer;
+}
+body.login div#login form input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--button-color);
+    cursor: pointer;
+}
+
+/* Icono de ayuda junto a "Recuérdame" (WordPress 7+) */
+body.login div#login .wp-tooltip__toggle {
+    color: var(--il-muted);
+}
+
+/* Botón principal */
+body.login div#login form p.submit {
+    clear: both;
+    margin: 30px 0 10px;
+}
+body.login div#login form .button-primary {
+    float: none;
+    clear: both;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: var(--il-button-radius);
+    background: var(--button-color);
+    box-shadow: var(--il-button-shadow);
+    color: var(--il-button-text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+    text-transform: none;
+    white-space: normal;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+body.login div#login form .button-primary:hover,
+body.login div#login form .button-primary:focus {
+    background: var(--button-hover-color);
+    color: var(--il-button-text);
+    transform: translateY(-1px);
+}
+body.login div#login form .button-primary:active {
+    transform: none;
+}
+
+/* Foco visible al navegar con teclado */
+body.login a:focus-visible,
+body.login button:focus-visible,
+body.login select:focus-visible,
+body.login input[type="checkbox"]:focus-visible,
+body.login div#login form .button:focus-visible {
+    outline: 3px solid var(--il-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--il-focus-halo);
+    border-radius: 4px;
+}
+body.login div#login form .button-primary:focus-visible {
+    border-radius: var(--il-button-radius);
+}
+body.login .wp-hide-pw:focus-visible {
+    outline-offset: -3px;
+    box-shadow: none;
+}
+body.login div#login > h1 a:focus-visible {
+    outline-offset: -3px;
+}
+
+/* ===== 6. Mensajes y errores ===== */
+body.login div#login > .message,
+body.login div#login > .notice,
+body.login div#login > .success,
+.login #login_error,
+#login-message {
+    margin: 0;
+    padding: var(--il-msg-pad);
+    border: 0;
+    border-inline-start: 4px solid #0ea5e9;
+    border-radius: 0;
+    background: var(--il-info-bg);
+    box-shadow: none;
+    color: var(--il-info-text);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+body.login div#login > .success {
+    border-inline-start-color: #22a06b;
+}
+body.login #login_error,
+body.login div#login > .notice-error {
+    border-inline-start-color: #dc3545;
+    background: var(--il-error-bg);
+    color: var(--il-error-text);
+}
+body.login div#login > .message p,
+body.login div#login > .notice p,
+body.login #login_error p,
+body.login #login_error ul {
+    margin: 0;
+    padding: 0;
+}
+body.login #login_error p + p,
+body.login #login_error li + li {
+    margin-top: 6px;
+}
+body.login #login_error ul {
+    list-style: none;
+}
+body.login #login_error a,
+body.login div#login > .notice a,
+body.login div#login > .message a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* Mensaje de bienvenida: es parte del formulario, no un aviso */
+body.login div#login .il-welcome-message {
+    margin: 0;
+    padding: var(--il-form-pad);
+    padding-bottom: 0;
+    border: 0;
+    background: none;
+    color: var(--il-text);
+    font-size: 15px;
+    line-height: 1.5;
+}
+body.login div#login form .il-welcome-message {
+    margin: 0 0 18px;
+    padding: 0;
+}
+body.login .il-welcome-message > :first-child { margin-top: 0; }
+body.login .il-welcome-message > :last-child { margin-bottom: 0; }
+
+/* ===== 7. Pie: enlaces, privacidad e idioma ===== */
+.login #nav,
+.login #backtoblog,
+.login .privacy-policy-page-link {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 20px;
+    margin: 0;
+    padding: var(--il-foot-pad);
+    border-top: 1px solid var(--il-footer-line);
+    background: var(--il-footer-bg);
+    color: var(--il-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+/* Las filas del pie se ven como un solo bloque */
+.login #nav ~ #backtoblog,
+.login #backtoblog ~ .privacy-policy-page-link {
+    padding-top: 0;
+    border-top: 0;
+}
+/* Un enlace filtrado por los ajustes no deja una franja vacía */
+.login #backtoblog:not(:has(a)),
+.login #nav:not(:has(a)) {
+    display: none;
+}
+.login #backtoblog:not(:has(a)) ~ .privacy-policy-page-link {
+    padding: var(--il-foot-pad);
+}
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a {
+    color: var(--il-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.login #nav a:hover,
+.login #backtoblog a:hover,
+.login .privacy-policy-page-link a:hover {
+    color: var(--link-color);
+    text-decoration: underline;
+}
+
+/* Selector de idioma (si se activa). Con JavaScript pasa a ser una fila más del pie */
+body.login .language-switcher {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 5;
+    transform: translateX(-50%);
+    margin: 0;
+}
+body.login div#login .language-switcher {
+    position: static;
+    transform: none;
+    padding: 10px 20px 14px;
+    background: var(--il-footer-bg);
+    text-align: center;
+}
+body.login .language-switcher form {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--il-card-bg);
+}
+body.login .language-switcher label {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    font-size: 13px;
+}
+body.login .language-switcher select {
+    max-width: 100%;
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1px solid #868d95;
+    border-radius: 6px;
+    background: var(--il-field-bg);
+    color: var(--il-field-text);
+}
+
+/* Elementos ocultos desde los ajustes */
+body.login.il-hide-remember .forgetmenot {
+    display: none !important;
+}
+
+/* ===== 8. Otras pantallas ===== */
+
+/* Restablecer contraseña: medidor de seguridad y botón "Generar contraseña" */
+body.login #pass-strength-result {
+    margin: 8px 0 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f0f0f1;
+    color: #1d2327;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+body.login #pass-strength-result.short { background: #ffabaf; }
+body.login #pass-strength-result.bad { background: #facfd2; }
+body.login #pass-strength-result.good { background: #f5e6ab; }
+body.login #pass-strength-result.strong { background: #b8e6bf; }
+body.login .wp-generate-pw { margin-bottom: 12px; }
+
+/* Verificación del correo de administración: su título es un <h1> dentro del formulario */
+body.login .admin-email__heading {
+    margin: 0 0 14px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--il-line);
+    color: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: start;
+}
+body.login div#login form p.admin-email__details {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+body.login .admin-email__details a,
+body.login .admin-email__actions-secondary a {
+    color: var(--il-label);
+}
+body.login .admin-email__actions { margin-top: 20px; }
+body.login .admin-email__actions-primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+body.login div#login .admin-email__actions .button-primary {
+    flex: 1 1 180px;
+    width: auto;
+    margin: 0;
+}
+body.login .admin-email__actions-secondary {
+    margin-top: 14px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Texto suelto en la tarjeta (p. ej. la confirmación de solicitudes de privacidad) */
+body.login div#login > p:not([id], [class]) {
+    margin: 0;
+    padding: 14px 30px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ===== 9. Diseños ===== */
+
+/* --- Dos columnas: Clásico y Dividido ---
+ * Izquierda: logo. Derecha: mensajes y, debajo, el formulario. Abajo: enlaces a todo el ancho. */
+body.login.il-columns div#login {
+    display: grid;
+    grid-template-columns: var(--il-columns, 1fr 1fr);
+    grid-template-rows: repeat(3, auto) minmax(0, 1fr);
+}
+body.login.il-columns div#login > h1 { grid-column: 1; grid-row: 1 / 5; }
+body.login.il-columns div#login > :not(h1) { grid-column: 2; }
+body.login.il-columns div#login > form { grid-row: 4; }
+body.login.il-columns div#login > form ~ * { grid-column: 1 / -1; }
+body.login.il-columns div#login > form ~ form { grid-row: auto; }
+
+body.login.template-split {
+    --il-card-width: 900px;
+    --il-card-min: 500px;
+    --il-columns: 1.5fr 1fr;
+    --il-logo-min: 500px;
+    --il-logo-pad: 50px;
+    --il-form-pad: 50px 40px;
+    --il-msg-pad: 16px 40px;
+}
+
+/* --- Barra lateral: la página se desplaza entera cuando el contenido no cabe --- */
+body.login.il-sidebar {
+    --il-card-width: 480px;
+    --il-card-radius: 0;
+    --il-card-shadow: -4px 0 30px rgba(0, 0, 0, 0.15);
+    --il-card-min: 100vh;
+    --il-logo-min: 0;
+    --il-logo-pad: 60px 40px 30px;
+    --il-logo-line: 1px solid var(--il-line);
+    --il-form-pad: 50px 45px;
+    --il-foot-pad: 20px 40px;
+    justify-content: flex-end;
+    align-items: stretch;
+    padding: 0;
+}
+body.login.il-sidebar.il-side-left {
+    --il-card-shadow: 4px 0 30px rgba(0, 0, 0, 0.15);
+    justify-content: flex-start;
+}
+body.login.il-sidebar div#login {
+    width: var(--il-card-width);
+    max-width: 100%;
+    overflow: visible;
+}
+body.login.il-sidebar.il-half {
+    --il-card-width: 50vw;
+    --il-form-max: 500px;
+    --il-logo-pad: 60px 50px 30px;
+    --il-form-pad: 60px 50px;
+    --il-foot-pad: 25px 50px;
+}
+
+/* --- Pantalla completa y Cristal: el formulario va directamente sobre el fondo ---
+ * --il-page-text (blanco u oscuro) y la capa que asegura el contraste (--il-card-bg) se
+ * calculan en PHP según el color del fondo. */
+body.login.il-overlay {
+    --il-text: var(--il-page-text, #fff);
+    --il-muted: var(--il-page-text, #fff);
+    --il-label: var(--il-page-text, #fff);
+    --il-line: rgba(255, 255, 255, 0.35);
+    --il-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    --il-button-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(0, 0, 0, 0.2);
+    --il-info-bg: rgba(255, 255, 255, 0.94);
+    --il-error-bg: rgba(255, 243, 244, 0.96);
+    --il-focus: #fff;
+    --il-focus-halo: rgba(0, 0, 0, 0.75);
+    --logo-background-fallback: transparent;
+    --logo-overlay: transparent;
+}
+body.login.il-overlay div#login {
+    text-shadow: var(--il-page-shadow, 0 1px 3px rgba(0, 0, 0, 0.45));
+}
+body.login.il-overlay div#login > h1 a { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.18)); }
+body.login.il-overlay div#login > .message:not(.il-welcome-message),
+body.login.il-overlay div#login > .notice,
+body.login.il-overlay #login_error,
+body.login.il-overlay div#login :is(input, select, .button),
+body.login.il-overlay div#login form :is([class*="message"], [class*="notice"], [class*="error"]):not(.il-welcome-message) {
+    text-shadow: none;
+}
+body.login.il-overlay [class*="resend-status"] { color: inherit; }
+body.login.il-overlay div#login :is(.input, input[type="text"], input[type="email"], input[type="password"]):focus {
+    border-color: var(--il-field-focus, var(--button-color));
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.65);
+}
+body.login.il-overlay :is(a, button, select, input[type="checkbox"], .button):focus-visible {
+    box-shadow: 0 0 0 5px var(--il-focus-halo);
+}
+body.login.il-overlay :is(#nav, #backtoblog, .privacy-policy-page-link) a:hover {
+    color: var(--il-page-text, #fff);
+}
+body.login.il-overlay div#login form .button:not(.button-primary, .wp-hide-pw) {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.94);
+}
+body.login.il-overlay .admin-email__details a,
+body.login.il-overlay .admin-email__actions-secondary a {
+    text-decoration: underline;
+}
+
+body.login.template-fullscreen {
+    --il-card-width: 100%;
+    --il-card-radius: 0;
+    --il-card-shadow: none;
+    --il-card-min: 100vh;
+    --il-card-bg: transparent;
+    --il-logo-min: 0;
+    --il-logo-pad: 60px 40px 30px;
+    --il-logo-line: 1px solid rgba(255, 255, 255, 0.1);
+    --il-form-pad: 40px 60px;
+    --il-form-max: 450px;
+    --il-foot-pad: 15px 30px;
+    --il-footer-bg: rgba(0, 0, 0, 0.1);
+    --il-footer-line: rgba(255, 255, 255, 0.1);
+    --il-field-bg: rgba(255, 255, 255, 0.94);
+    --il-field-border: rgba(255, 255, 255, 0.2);
+    align-items: stretch;
+    padding: 0;
+}
+body.login.template-fullscreen div#login { width: 100%; }
+
+body.login.template-glass {
+    --il-card-width: 480px;
+    --il-card-radius: 20px;
+    --il-card-min: 0;
+    --il-card-bg: rgba(255, 255, 255, 0.15);
+    --il-card-border: 1px solid rgba(255, 255, 255, 0.2);
+    --il-card-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --il-logo-min: 160px;
+    --il-logo-pad: 40px 30px 25px;
+    --il-logo-line: 1px solid rgba(255, 255, 255, 0.15);
+    --il-form-pad: 35px 40px;
+    --il-footer-bg: transparent;
+    --il-footer-line: rgba(255, 255, 255, 0.15);
+    --il-field-bg: rgba(255, 255, 255, 0.86);
+    --il-field-border: rgba(255, 255, 255, 0.3);
+    padding: 40px 20px;
+}
+body.login.template-glass div#login {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+body.login.template-glass #backtoblog:not(:has(~ .privacy-policy-page-link)) { padding-bottom: 18px; }
+
+/* --- Caja centrada --- */
+body.login.template-boxed {
+    --il-card-width: 420px;
+    --il-card-radius: 16px;
+    --il-card-min: 0;
+    --il-card-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    --il-logo-min: 140px;
+    --il-logo-pad: 40px 30px 25px;
+    --il-form-pad: 35px 35px 30px;
+    --il-msg-pad: 14px 35px;
+    --il-foot-pad: 18px 35px;
+    --il-field-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --il-button-shadow: 0 4px 16px var(--il-focus-soft, rgba(0, 122, 184, 0.3));
+    padding: 40px 20px;
+}
+
+/* --- Tableta --- */
+@media (max-width: 968px) {
+    body.login.template-split {
+        --il-columns: 1fr 1fr;
+        --il-logo-min: 450px;
+        --il-logo-pad: 40px;
+        --il-form-pad: 40px 30px;
+        --il-msg-pad: 16px 30px;
+    }
+    body.login.il-sidebar {
+        --il-card-width: 420px;
+        --il-logo-pad: 50px 35px 25px;
+        --il-form-pad: 40px 35px;
+        --il-foot-pad: 18px 35px;
+    }
+    body.login.il-sidebar.il-half {
+        --il-card-width: 50vw;
+        --il-logo-pad: 50px 40px 25px;
+        --il-form-pad: 50px 40px;
+        --il-foot-pad: 20px 40px;
+    }
+}
+
+/* --- Móvil: todo en una columna --- */
+@media (max-width: 768px) {
+    body.login {
+        --il-card-width: 400px;
+        --il-logo-min: 180px;
+        --il-logo-pad: 20px;
+        --il-form-pad: 30px 20px;
+        --il-msg-pad: 16px 20px;
+        --il-foot-pad: 15px 20px;
+        align-items: flex-start;
+        padding: 20px 10px;
+    }
+    body.login div#login { width: 100%; }
+    /* El logo no puede ocupar toda la pantalla de un teléfono */
+    body.login div#login > h1 a { height: min(var(--il-logo-height, 80px), 30vh); }
+    body.login.il-columns div#login { display: flex; }
+
+    /* Enlaces uno debajo del otro, sin el separador " | " */
+    .login #nav {
+        flex-direction: column;
+        font-size: 0;
+    }
+    .login #nav a { font-size: 14px; }
+
+    body.login.template-split {
+        --il-card-width: 450px;
+        --il-card-min: 0;
+        --il-logo-min: 200px;
+        --il-logo-pad: 30px 20px;
+        --il-form-pad: 35px 25px;
+        --il-msg-pad: 16px 25px;
+    }
+    body.login.il-sidebar,
+    body.login.il-sidebar.il-half {
+        --il-card-width: 100%;
+        --il-card-shadow: none;
+        --il-form-max: none;
+        --il-logo-min: 0;
+        --il-logo-pad: 40px 30px 20px;
+        --il-form-pad: 35px 25px;
+        --il-msg-pad: 16px 25px;
+        --il-foot-pad: 16px 25px;
+        align-items: stretch;
+        padding: 0;
+    }
+    body.login.template-fullscreen {
+        --il-card-width: 100%;
+        --il-logo-min: 0;
+        --il-logo-pad: 40px 30px 20px;
+        --il-form-pad: 30px 25px;
+        --il-form-max: none;
+        --il-foot-pad: 15px 20px;
+        align-items: stretch;
+        padding: 0;
+    }
+    body.login.template-glass {
+        --il-card-width: 420px;
+        --il-card-radius: 16px;
+        --il-logo-min: 130px;
+        --il-logo-pad: 30px 25px 20px;
+        --il-form-pad: 30px 25px;
+        align-items: center;
+        padding: 20px 15px;
+    }
+    body.login.template-boxed {
+        --il-card-width: 380px;
+        --il-card-radius: 14px;
+        --il-logo-min: 120px;
+        --il-logo-pad: 35px 25px 20px;
+        --il-form-pad: 30px 25px;
+        --il-msg-pad: 12px 25px;
+        --il-foot-pad: 16px 25px;
+        align-items: center;
+        padding: 30px 15px;
+    }
+
+    /* Espacio para que el botón de pausa no tape los enlaces */
+    body.login.il-has-bg-toggle:not(.template-fullscreen) { padding-bottom: 72px; }
+    body.login.template-fullscreen.il-has-bg-toggle div#login { padding-bottom: 64px; }
+}
+
+@media (max-width: 480px) {
+    body.login {
+        --il-card-radius: 8px;
+        --il-msg-pad: 12px 15px;
+        --il-foot-pad: 12px 15px;
+        padding: 10px 5px;
+    }
+    body.login.template-split {
+        --il-card-width: 100%;
+        --il-logo-min: 150px;
+        --il-logo-pad: 25px 15px;
+        --il-form-pad: 25px 20px;
+        --il-msg-pad: 14px 20px;
+    }
+    body.login.il-sidebar,
+    body.login.il-sidebar.il-half {
+        --il-card-radius: 0;
+        --il-logo-pad: 35px 25px 18px;
+        --il-form-pad: 30px 20px;
+        --il-msg-pad: 14px 20px;
+        --il-foot-pad: 14px 20px;
+        padding: 0;
+    }
+    body.login.template-fullscreen {
+        --il-card-radius: 0;
+        --il-logo-pad: 30px 20px 15px;
+        --il-form-pad: 25px 20px;
+        padding: 0;
+    }
+    body.login.template-glass {
+        --il-card-width: 100%;
+        --il-card-radius: 12px;
+        --il-logo-min: 110px;
+        --il-logo-pad: 25px 20px 15px;
+        --il-form-pad: 25px 20px;
+        padding: 20px 15px;
+    }
+    body.login.template-boxed {
+        --il-card-width: 100%;
+        --il-card-radius: 12px;
+        --il-logo-min: 100px;
+        --il-logo-pad: 30px 20px 18px;
+        --il-form-pad: 25px 20px;
+        --il-msg-pad: 12px 20px;
+        --il-foot-pad: 14px 20px;
+        padding: 20px 10px;
+    }
+}
+
+/* Pantallas sin formulario (contraseña restablecida, revisa tu correo…): una sola columna */
+body.login[class] div#login:not(:has(> form)) {
+    display: flex;
+    max-width: min(460px, var(--il-card-width));
+}
+body.login.il-sidebar div#login:not(:has(> form)),
+body.login.template-fullscreen div#login:not(:has(> form)) {
+    max-width: 100%;
+}
+body.login.il-sidebar div#login:not(:has(> form)) > #backtoblog,
+body.login.template-fullscreen div#login:not(:has(> form)) > #backtoblog {
+    margin-top: auto;
+}
+body.login.il-columns div#login:not(:has(> form)) {
+    min-height: 0;
+}
+body.login.il-columns div#login:not(:has(> form)) > h1 {
+    min-height: 160px;
+}
+
+/* ===== 10. Animaciones =====
+ * Solo CSS: si algo impide ejecutar JavaScript, el formulario aparece igual. */
+@keyframes il-fade-logo { from { opacity: 0; transform: translateY(20px) scale(0.95); } }
+@keyframes il-fade-form { from { opacity: 0; transform: translateX(20px); } }
+@keyframes il-slide-logo { from { opacity: 0; transform: translateY(-60px); } }
+@keyframes il-slide-form { from { opacity: 0; transform: translateY(-40px); } }
+@keyframes il-zoom-logo { from { opacity: 0; transform: scale(0.85); } }
+@keyframes il-zoom-form { from { opacity: 0; transform: scale(0.92); } }
+@keyframes il-boxed { from { opacity: 0; transform: translateY(20px) scale(0.95); } }
+@keyframes il-shake {
+    25% { transform: translateX(-20px); }
+    75% { transform: translateX(20px); }
+    100% { transform: translateX(0); }
+}
+
+body.login.has-transitions div#login > h1 {
+    animation: var(--il-logo-anim, il-fade-logo) var(--logo-duration, 0.4s) cubic-bezier(0.34, 1.4, 0.64, 1) var(--logo-delay, 0s) backwards;
+}
+body.login.has-transitions div#login > form {
+    animation: var(--il-form-anim, il-fade-form) var(--form-duration, 0.4s) cubic-bezier(0.34, 1.4, 0.64, 1) var(--form-delay, 0s) backwards;
+}
+body.login.has-transitions.template-boxed div#login {
+    animation: il-boxed 0.5s ease-out;
+}
+/* Sacudida de WordPress al fallar la contraseña */
+body.login div#login > form.shake {
+    animation: il-shake 0.2s cubic-bezier(0.19, 0.49, 0.38, 0.79) 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.login *,
+    body.login *::before,
+    body.login *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

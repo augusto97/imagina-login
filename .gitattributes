@@ -1,0 +1,5 @@
+# No van en el ZIP del plugin
+/.github export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
